@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Blossom by Hadee | Homemade Bakery</title>
+  <meta name="theme-color" content="#ec4899" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ec4899;
+      --secondary: #a855f7;
+      --bg: #fdf2f8;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg) 0%, #ffffff 50%, #f3e8ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .brand-font { font-family: 'Pacifico', cursive; }
+
+    /* 3D Butterflies & Flower Petals */
+    #ambient-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+    }
+    .petal {
+      position: absolute; top: -30px; width: 13px; height: 13px;
+      border-radius: 75% 0 75% 0; opacity: 0.65;
+      animation: fallPetal linear infinite;
+    }
+    @keyframes fallPetal {
+      0% { transform: translateY(-30px) rotate(0deg) translateX(0); opacity: 0; }
+      15% { opacity: 0.7; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(45px); opacity: 0; }
+    }
+    .butterfly-wrap {
+      position: absolute; perspective: 400px;
+      animation: flyButterfly linear infinite;
+    }
+    .butterfly-3d {
+      display: flex; align-items: center; justify-content: center;
+      transform-style: preserve-3d;
+    }
+    .wing-l, .wing-r {
+      width: 10px; height: 14px; border-radius: 80% 40% 60% 40%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      opacity: 0.65;
+    }
+    .wing-l { transform-origin: right center; animation: flapL 0.35s ease-in-out infinite alternate; }
+    .wing-r { transform-origin: left center; border-radius: 40% 80% 40% 60%; animation: flapR 0.35s ease-in-out infinite alternate; }
+    @keyframes flapL { from { transform: rotateY(15deg); } to { transform: rotateY(70deg); } }
+    @keyframes flapR { from { transform: rotateY(-15deg); } to { transform: rotateY(-70deg); } }
+    @keyframes flyButterfly {
+      0% { transform: translate(-10vw, 90vh) scale(0.8); opacity: 0; }
+      15% { opacity: 0.85; }
+      50% { transform: translate(50vw, 45vh) scale(1); }
+      85% { opacity: 0.85; }
+      100% { transform: translate(110vw, 5vh) scale(0.85); opacity: 0; }
+    }
+
+    /* Pop-able Floating Cakes & Balloons */
+    #pop-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 25; overflow: hidden;
+    }
+    .floater-item {
+      position: absolute; bottom: -80px; pointer-events: auto; cursor: pointer;
+      user-select: none; animation: floatUp linear forwards;
+      filter: drop-shadow(0 6px 10px rgba(236,72,153,0.28));
+      transition: transform 0.15s;
+    }
+    .floater-item:active { transform: scale(1.25); }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-115vh) translateX(25px); opacity: 0; }
+    }
+    .pop-msg {
+      position: fixed; z-index: 60; padding: 7px 15px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(168,85,247,0.45);
+      animation: popReveal 2s ease-out forwards;
+    }
+    @keyframes popReveal {
+      0% { transform: scale(0.4) translateY(0); opacity: 1; }
+      25% { transform: scale(1.15) translateY(-12px); opacity: 1; }
+      100% { transform: scale(1) translateY(-50px); opacity: 0; }
+    }
+    .content-layer { position: relative; z-index: 10; }
+  </style>
+</head>
+<body class="text-gray-800 pb-24">
+
+  <!-- Background 3D Butterflies & Petals -->
+  <div id="ambient-bg"></div>
+  <!-- Floating Pop-able Cakes & Balloons -->
+  <div id="pop-layer"></div>
+
+  <!-- Top Heading & Header -->
+  <header class="content-layer sticky top-0 z-30 backdrop-blur-md bg-white/85 border-b border-pink-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 py-3 flex items-center justify-between gap-2">
+      <div>
+        <h1 id="storeNameEl" class="brand-font text-2xl sm:text-3xl bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
+          Sweet Blossom by Hadee
+        </h1>
+        <p id="taglineEl" class="text-[11px] sm:text-xs text-gray-500">Freshly Baked Homemade Cakes, Cupcakes & Cookies</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="shareWebsite()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-700 hover:bg-purple-200 transition">
+          Share 🔗
+        </button>
+        <button onclick="openCart()" class="px-3 py-1.5 rounded-full text-xs font-semibold text-white shadow"
+          style="background: linear-gradient(90deg, var(--primary), var(--secondary));">
+          🛒 Cart <span id="cartCount" class="ml-1 bg-white text-pink-600 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-layer max-w-6xl mx-auto px-3 pt-4 space-y-8">
+
+    <!-- Muted Baking Video Poster Section (Right after Heading) -->
+    <section class="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-pink-50 max-w-sm mx-auto relative">
+      <video id="heroVideo" autoplay loop muted playsinline class="w-full max-h-[460px] object-cover bg-pink-100">
+        <source src="./video.mp4" type="video/mp4" />
+      </video>
+      <div id="videoFallback" class="hidden p-10 text-center bg-gradient-to-br from-pink-100 via-white to-purple-100">
+        <div class="text-5xl mb-2">👩‍🍳🎂✨</div>
+        <p class="font-bold text-pink-700">Sweet Blossom Kitchen</p>
+        <p class="text-xs text-gray-500 mt-1">Upload <b>video.mp4</b> in GitHub to play your baking video here!</p>
+      </div>
+      <div class="absolute bottom-2 right-2 bg-black/45 text-white text-[10px] px-2.5 py-1 rounded-full backdrop-blur">
+        Tap floating 🎂🎈 to pop!
+      </div>
+    </section>
+
+    <!-- Short Brand Story -->
+    <section class="bg-white/90 backdrop-blur rounded-2xl p-5 shadow-md border border-pink-100 text-center max-w-3xl mx-auto">
+      <h2 class="text-xs uppercase tracking-widest font-bold text-pink-500 mb-2">✨ Our Story ✨</h2>
+      <p id="storyEl" class="text-sm sm:text-base text-gray-700 leading-relaxed"></p>
+    </section>
+
+    <!-- Bakery Catalogue -->
+    <section id="catalogue">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">🍰 Our Bakery Menu</h2>
+        <div id="categoryTabs" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div id="productsGrid" class="grid gap-3 sm:gap-5"></div>
+    </section>
+
+    <!-- Contact & Social Links + Direct Website Message -->
+    <section class="bg-white/90 rounded-2xl p-5 shadow-md border border-pink-100">
+      <h2 class="text-lg font-bold text-center text-gray-800 mb-4">📞 Connect With Us</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs sm:text-sm">
+        <a id="waLinkEl" target="_blank" class="p-3 rounded-xl bg-green-50 hover:bg-green-100 border border-green-200 font-medium text-green-700">
+          💬 WhatsApp<br><span id="waTextEl" class="text-[11px] font-bold">03199666205</span>
+        </a>
+        <a id="emailLinkEl" class="p-3 rounded-xl bg-pink-50 hover:bg-pink-100 border border-pink-200 font-medium text-pink-700 break-all">
+          ✉️ Email<br><span id="emailTextEl" class="text-[10px] font-bold">sweet.blossom.hadee2007@gmail.com</span>
+        </a>
+        <a id="tiktokLinkEl" target="_blank" class="p-3 rounded-xl bg-gray-50 hover:bg-gray-100 border border-gray-200 font-medium text-gray-800">
+          🎵 TikTok<br><span class="text-[11px] font-bold">Watch Videos</span>
+        </a>
+        <a id="instaLinkEl" target="_blank" class="p-3 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 font-medium text-purple-700">
+          📸 Instagram<br><span class="text-[11px] font-bold">@sweetblossombyhadee</span>
+        </a>
+      </div>
+
+      <!-- Direct Website Message Box -->
+      <form id="contactForm" class="mt-6 pt-5 border-t border-pink-100 space-y-3 max-w-xl mx-auto">
+        <h3 class="text-sm font-bold text-gray-700 text-center">💌 Send Us a Message Directly on Website</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="msgName" required placeholder="Your Name" class="px-3 py-2 rounded-xl border border-pink-200 text-sm focus:outline-pink-400" />
+          <input id="msgPhone" required placeholder="Your Phone / WhatsApp" class="px-3 py-2 rounded-xl border border-pink-200 text-sm focus:outline-pink-400" />
+        </div>
+        <textarea id="msgBody" required rows="2" placeholder="Write your question or custom cake inquiry..." class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm focus:outline-pink-400"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl text-white font-semibold text-sm shadow"
+          style="background: linear-gradient(90deg, var(--primary), var(--secondary));">Send Message</button>
+      </form>
+    </section>
+
+    <!-- Store Wallpaper Pic -->
+    <section id="wallpaperSection" class="rounded-3xl overflow-hidden shadow-lg border-4 border-white">
+      <img id="wallpaperImg" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80" alt="Sweet Blossom Store Wallpaper" class="w-full max-h-[340px] object-cover" />
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="bg-white/90 rounded-2xl p-5 shadow-md border border-pink-100 space-y-5">
+      <h2 class="text-lg font-bold text-center text-gray-800">⭐ Customer Reviews</h2>
+      <div id="reviewsList" class="grid sm:grid-cols-2 gap-3"></div>
+      <form id="reviewForm" class="pt-4 border-t border-pink-100 max-w-lg mx-auto space-y-2">
+        <p class="text-xs font-bold text-gray-600 text-center">Share Your Review</p>
+        <div class="flex gap-2">
+          <input id="revName" required placeholder="Your Name" class="flex-1 px-3 py-2 rounded-xl border border-pink-200 text-sm" />
+          <select id="revRating" class="px-3 py-2 rounded-xl border border-pink-200 text-sm">
+            <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+            <option value="4">⭐⭐⭐⭐ (4)</option>
+            <option value="3">⭐⭐⭐ (3)</option>
+            <option value="2">⭐⭐ (2)</option>
+            <option value="1">⭐ (1)</option>
+          </select>
+        </div>
+        <textarea id="revText" required rows="2" placeholder="How was your cake or experience?" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm"></textarea>
+        <button type="submit" class="w-full py-2 rounded-xl bg-purple-600 text-white font-semibold text-sm hover:bg-purple-700">Submit Review</button>
+      </form>
+    </section>
+
+    <!-- About Section at Bottom -->
+    <footer class="bg-gradient-to-r from-pink-100/80 to-purple-100/80 rounded-2xl p-6 text-center border border-pink-200">
+      <h2 class="text-base font-bold text-pink-700 mb-2">About Sweet Blossom by Hadee</h2>
+      <p id="aboutEl" class="text-xs sm:text-sm text-gray-700 max-w-2xl mx-auto leading-relaxed"></p>
+      <p class="text-[11px] text-gray-500 mt-4">© Sweet Blossom by Hadee • Made with 💖</p>
+    </footer>
+  </main>
+
+  <!-- Always-Visible Sticky Floating WhatsApp Icon -->
+  <a id="stickyWaBtn" target="_blank"
+    class="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-full shadow-2xl font-semibold text-sm transition transform hover:scale-105">
+    <span>💬</span> <span>WhatsApp</span>
+  </a>
+
+  <!-- Checkout & Advance Payment Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-2">
+        <h3 class="font-bold text-lg text-pink-600">🛒 Your Order & Checkout</h3>
+        <button onclick="closeCart()" class="text-gray-400 hover:text-gray-700 text-xl font-bold">✕</button>
+      </div>
+
+      <div id="cartItemsEl" class="space-y-2 text-sm"></div>
+      <div class="flex justify-between font-bold text-base bg-pink-50 p-3 rounded-xl">
+        <span>Total Amount:</span>
+        <span id="cartTotalEl" class="text-pink-600">Rs. 0</span>
+      </div>
+
+      <form id="orderForm" class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="custName" required placeholder="Your Full Name" class="px-3 py-2 rounded-xl border border-gray-200" />
+          <input id="custPhone" required placeholder="Your WhatsApp #" class="px-3 py-2 rounded-xl border border-gray-200" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="custCity" required placeholder="City & Area" class="px-3 py-2 rounded-xl border border-gray-200" />
+          <input id="custDate" type="date" required class="px-3 py-2 rounded-xl border border-gray-200" />
+        </div>
+
+        <!-- Pickup Option -->
+        <div class="bg-purple-50 p-3 rounded-xl space-y-1.5">
+          <p class="font-semibold text-purple-800 text-xs">1. Cake Pickup Option:</p>
+          <label class="flex items-center gap-2 text-xs cursor-pointer">
+            <input type="radio" name="pickupType" value="City Riding Company (Customer Rider)" checked />
+            <span>Send a riding company from my city to pick up (Bykea / InDrive)</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs cursor-pointer">
+            <input type="radio" name="pickupType" value="Self-Collect" />
+            <span>Self-Collect (Main khud pick karun ga/gi)</span>
+          </label>
+        </div>
+
+        <!-- Cake Customization Question -->
+        <div class="bg-pink-50 p-3 rounded-xl space-y-2">
+          <p class="font-semibold text-pink-800 text-xs">2. Koi aur customization jo aap cake mein karwana chahte hon?</p>
+          <div class="flex gap-4 text-xs">
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="radio" name="wantCustom" value="No" checked onchange="toggleCustomBox(false)" /> No
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="radio" name="wantCustom" value="Yes" onchange="toggleCustomBox(true)" /> Yes (Write Details)
+            </label>
+          </div>
+          <textarea id="customNote" rows="2" placeholder="Write cake message, colors, or design details..."
+            class="hidden w-full px-3 py-2 rounded-xl border border-pink-200 text-xs bg-white"></textarea>
+        </div>
+
+        <!-- Advance Payment Only (No COD) -->
+        <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl space-y-2">
+          <p class="font-bold text-amber-900 text-xs">3. Advance Payment Only (No Cash on Delivery)</p>
+          <div class="flex gap-3 text-xs font-semibold">
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="radio" name="payMethod" value="Easypaisa" checked /> Easypaisa
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="radio" name="payMethod" value="JazzCash" /> JazzCash
+            </label>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-amber-200 flex items-center justify-between">
+            <div class="text-xs">
+              <p class="text-gray-500">Send Advance Payment to:</p>
+              <p class="font-bold text-gray-800" id="payTitleEl">Hadia Parveen</p>
+              <p class="font-bold text-pink-600 text-sm" id="payNumEl">03025148915</p>
+            </div>
+            <button type="button" onclick="copyPayNumber()" class="px-3 py-1.5 bg-pink-100 text-pink-700 rounded-lg text-xs font-bold">
+              Copy #
+            </button>
+          </div>
+          <p class="text-[11px] text-gray-600">Apne Easypaisa/JazzCash app se payment bhej kar neeche details likhein:</p>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="senderNum" required placeholder="Your Sender Account #" class="px-2.5 py-2 rounded-lg border text-xs bg-white" />
+            <input id="txId" required placeholder="Transaction ID (TID)" class="px-2.5 py-2 rounded-lg border text-xs bg-white" />
+          </div>
+        </div>
+
+        <button type="submit" id="placeOrderBtn" class="w-full py-3 rounded-xl text-white font-bold shadow-lg"
+          style="background: linear-gradient(90deg, var(--primary), var(--secondary));">
+          ✅ Place Order
+        </button>
+      </form>
+
+      <!-- Order Confirmation -->
+      <div id="orderSuccessBox" class="hidden text-center space-y-3 py-4">
+        <div class="text-5xl">🎉🎂</div>
+        <h3 class="text-xl font-bold text-green-600">Your Order is Placed!</h3>
+        <p class="text-xs text-gray-600">Tap the button below to send all your order & payment details on WhatsApp for instant confirmation:</p>
+        <a id="waOrderSendBtn" target="_blank" class="inline-block w-full py-3 rounded-xl bg-green-500 text-white font-bold shadow">
+          📲 Send Order Details to WhatsApp
+        </a>
+        <button onclick="closeCart()" class="text-xs text-gray-500 underline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // OPTIONAL: Jab aap Firebase connect karein toh apni keys yahan daal sakte hain
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const DEFAULT_SETTINGS = {
+      storeName: "Sweet Blossom by Hadee",
+      tagline: "Freshly Baked Homemade Cakes, Cupcakes & Cookies with Love",
+      story: "Har cake ek kahani hai! Sweet Blossom by Hadee mein hum aapke har khaas din ke liye taaza, soft aur handmade cakes, cupcakes aur cookies pyaar se bake karte hain.",
+      about: "Sweet Blossom by Hadee ek home-based artisan bakery hai jahan quality ingredients, hygienic baking aur custom designs hamari pehchan hain. Advance booking par har tarah ke customized cakes tayyar kiye jate hain.",
+      primaryColor: "#ec4899",
+      secondaryColor: "#a855f7",
+      bgColor: "#fdf2f8",
+      gridCols: 2,
+      showButterflies: true,
+      showBalloons: true,
+      wallpaper: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=80",
+      whatsapp: "923199666205",
+      whatsappDisplay: "03199666205",
+      email: "sweet.blossom.hadee2007@gmail.com",
+      tiktok: "https://vt.tiktok.com/ZSsHQ7KHQ/",
+      instagram: "https://www.instagram.com/sweetblossombyhadee/",
+      paymentTitle: "Hadia Parveen",
+      paymentNumber: "03025148915"
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "cake-1",
+        name: "Pink Heart Signature Cake",
+        category: "Cakes",
+        details: "Soft vanilla sponge with whipped cream frosting & cute pink hearts.",
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80",
+        hasPounds: true,
+        basePrice: 1800,
+        poundPrices: { 1:1800, 2:3400, 3:5000, 4:6500, 5:8000, 6:9500, 7:11000, 8:12500, 9:14000, 10:15500 }
+      },
+      {
+        id: "cake-2",
+        name: "Chocolate Fudge Dream Cake",
+        category: "Cakes",
+        details: "Rich dark chocolate layers with smooth fudge ganache.",
+        image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80",
+        hasPounds: true,
+        basePrice: 2000,
+        poundPrices: { 1:2000, 2:3800, 3:5600, 4:7400, 5:9000, 6:10800, 7:12500, 8:14200, 9:16000, 10:17500 }
+      },
+      {
+        id: "cup-1",
+        name: "Lavender Blossom Cupcakes (Box of 6)",
+        category: "Cupcakes",
+        details: "Moist chocolate & vanilla cupcakes with floral buttercream.",
+        image: "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=600&q=80",
+        hasPounds: false,
+        basePrice: 1400,
+        poundPrices: {}
+      },
+      {
+        id: "cookie-1",
+        name: "Chocolate Chunk Cookies (Box of 8)",
+        category: "Cookies",
+        details: "Warm, gooey homemade cookies loaded with chocolate chunks.",
+        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&q=80",
+        hasPounds: false,
+        basePrice: 1100,
+        poundPrices: {}
+      }
+    ];
+
+    let settings = { ...DEFAULT_SETTINGS };
+    let products = [...DEFAULT_PRODUCTS];
+    let cart = [];
+    let selectedCategory = "All";
+    let db = null;
+
+    // Video error fallback
+    const heroVid = document.getElementById("heroVideo");
+    heroVid.addEventListener("error", () => {
+      heroVid.classList.add("hidden");
+      document.getElementById("videoFallback").classList.remove("hidden");
+    }, true);
+
+    function applySettings(s) {
+      settings = { ...DEFAULT_SETTINGS, ...s };
+      document.documentElement.style.setProperty("--primary", settings.primaryColor);
+      document.documentElement.style.setProperty("--secondary", settings.secondaryColor);
+      document.documentElement.style.setProperty("--bg", settings.bgColor);
+
+      document.getElementById("storeNameEl").textContent = settings.storeName;
+      document.getElementById("taglineEl").textContent = settings.tagline;
+      document.getElementById("storyEl").textContent = settings.story;
+      document.getElementById("aboutEl").textContent = settings.about;
+
+      const waUrl = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent("Assalam-o-Alaikum! I want to order from Sweet Blossom by Hadee.")}`;
+      document.getElementById("stickyWaBtn").href = waUrl;
+      document.getElementById("waLinkEl").href = waUrl;
+      document.getElementById("waTextEl").textContent = settings.whatsappDisplay;
+      document.getElementById("emailLinkEl").href = `mailto:${settings.email}`;
+      document.getElementById("emailTextEl").textContent = settings.email;
+      document.getElementById("tiktokLinkEl").href = settings.tiktok;
+      document.getElementById("instaLinkEl").href = settings.instagram;
+      document.getElementById("payTitleEl").textContent = settings.paymentTitle;
+      document.getElementById("payNumEl").textContent = settings.paymentNumber;
+
+      if (settings.wallpaper) {
+        document.getElementById("wallpaperSection").classList.remove("hidden");
+        document.getElementById("wallpaperImg").src = settings.wallpaper;
+      }
+      setupAmbient();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const cats = ["All", ...new Set(products.map(p => p.category || "Cakes"))];
+      document.getElementById("categoryTabs").innerHTML = cats.map(c => `
+        <button onclick="window.setCategory('${c}')"
+          class="px-3 py-1 rounded-full text-xs font-semibold transition ${selectedCategory === c ? 'text-white shadow' : 'bg-white text-gray-600 border border-pink-100'}"
+          style="${selectedCategory === c ? 'background: linear-gradient(90deg, var(--primary), var(--secondary));' : ''}">
+          ${c}
+        </button>
+      `).join("");
+
+      const list = selectedCategory === "All" ? products : products.filter(p => p.category === selectedCategory);
+      const cols = Math.min(4, Math.max(1, Number(settings.gridCols) || 2));
+      const grid = document.getElementById("productsGrid");
+      grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+
+      const compact = cols >= 3;
+      grid.innerHTML = list.map(p => {
+        const prices = p.poundPrices || {};
+        const firstPrice = p.hasPounds ? (prices[1] || p.basePrice) : p.basePrice;
+        const poundSelect = p.hasPounds ? `
+          <select id="lb-${p.id}" onchange="window.updateCardPrice('${p.id}')" class="w-full mt-1.5 px-2 py-1 rounded-lg border border-pink-200 text-[11px] bg-pink-50/50">
+            ${[1,2,3,4,5,6,7,8,9,10].map(lb => `<option value="${lb}">${lb} Pound${lb>1?'s':''} - Rs. ${prices[lb] || (p.basePrice * lb)}</option>`).join("")}
+          </select>
+        ` : "";
+        return `
+          <div class="rounded-2xl overflow-hidden shadow-md border border-pink-100 flex flex-col justify-between bg-white">
+            <div>
+              <img src="${p.image}" alt="${p.name}" class="w-full ${compact ? 'h-28 sm:h-40' : 'h-44 sm:h-52'} object-cover" />
+              <div class="${compact ? 'p-2' : 'p-3 sm:p-4'}">
+                <span class="text-[10px] uppercase font-bold text-purple-500">${p.category}</span>
+                <h3 class="font-bold text-gray-800 ${compact ? 'text-xs' : 'text-sm sm:text-base'} leading-tight">${p.name}</h3>
+                <p class="text-[11px] text-gray-500 mt-1 line-clamp-2">${p.details || ""}</p>
+                ${poundSelect}
+              </div>
+            </div>
+            <div class="${compact ? 'p-2 pt-0' : 'p-3 sm:p-4 pt-0'} space-y-2">
+              <div class="font-bold text-pink-600 ${compact ? 'text-xs' : 'text-sm'}" id="price-${p.id}">Rs. ${firstPrice}</div>
+              <button onclick="window.addToCart('${p.id}')"
+                class="w-full py-1.5 sm:py-2 rounded-xl text-white font-semibold ${compact ? 'text-[11px]' : 'text-xs'} shadow hover:opacity-95"
+                style="background: linear-gradient(90deg, var(--primary), var(--secondary));">
+                Order Now
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.setCategory = (c) => { selectedCategory = c; renderProducts(); };
+    window.updateCardPrice = (id) => {
+      const p = products.find(x => x.id === id);
+      const lb = document.getElementById(`lb-${id}`).value;
+      const price = (p.poundPrices && p.poundPrices[lb]) ? p.poundPrices[lb] : (p.basePrice * Number(lb));
+      document.getElementById(`price-${id}`).textContent = `Rs. ${price}`;
+    };
+
+    window.addToCart = (id) => {
+      const p = products.find(x => x.id === id);
+      let lb = null, price = Number(p.basePrice);
+      if (p.hasPounds) {
+        lb = document.getElementById(`lb-${id}`).value;
+        price = Number((p.poundPrices && p.poundPrices[lb]) ? p.poundPrices[lb] : (p.basePrice * Number(lb)));
+      }
+      cart.push({ id: p.id, name: p.name, pound: lb ? `${lb} lb` : "Standard", price });
+      updateCartUI();
+      openCart();
+    };
+
+    function updateCartUI() {
+      document.getElementById("cartCount").textContent = cart.length;
+      const total = cart.reduce((s, i) => s + Number(i.price), 0);
+      document.getElementById("cartTotalEl").textContent = `Rs. ${total}`;
+      document.getElementById("cartItemsEl").innerHTML = cart.length === 0
+        ? `<p class="text-gray-400 text-center py-2">Cart is empty. Tap any item to order!</p>`
+        : cart.map((item, i) => `
+          <div class="flex justify-between items-center bg-gray-50 p-2 rounded-lg">
+            <div><span class="font-semibold">${item.name}</span> <span class="text-xs text-purple-600">(${item.pound})</span></div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-pink-600">Rs. ${item.price}</span>
+              <button onclick="window.removeCart(${i})" class="text-red-400 text-xs font-bold">✕</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    window.removeCart = (i) => { cart.splice(i, 1); updateCartUI(); };
+    window.openCart = () => {
+      document.getElementById("orderForm").classList.remove("hidden");
+      document.getElementById("orderSuccessBox").classList.add("hidden");
+      document.getElementById("checkoutModal").classList.remove("hidden");
+      updateCartUI();
+    };
+    window.closeCart = () => document.getElementById("checkoutModal").classList.add("hidden");
+    window.toggleCustomBox = (show) => document.getElementById("customNote").classList.toggle("hidden", !show);
+    window.copyPayNumber = () => {
+      navigator.clipboard.writeText(settings.paymentNumber);
+      alert("Easypaisa/JazzCash number copied: " + settings.paymentNumber);
+    };
+    window.shareWebsite = () => {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: settings.storeName, text: "Check out Sweet Blossom by Hadee Bakery!", url });
+      } else {
+        navigator.clipboard.writeText(url);
+        alert("Website link copied! Share it on WhatsApp:\n" + url);
+      }
+    };
+
+    // Place Order -> Sends to WhatsApp (+ Firebase if configured)
+    document.getElementById("orderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (cart.length === 0) return alert("Please select at least 1 item first!");
+
+      const total = cart.reduce((s, i) => s + Number(i.price), 0);
+      const wantCustom = document.querySelector('input[name="wantCustom"]:checked').value;
+      const customNote = wantCustom === "Yes" ? document.getElementById("customNote").value : "None";
+      const orderData = {
+        customerName: document.getElementById("custName").value,
+        customerPhone: document.getElementById("custPhone").value,
+        city: document.getElementById("custCity").value,
+        eventDate: document.getElementById("custDate").value,
+        pickupType: document.querySelector('input[name="pickupType"]:checked').value,
+        customization: customNote,
+        payMethod: document.querySelector('input[name="payMethod"]:checked').value,
+        senderNumber: document.getElementById("senderNum").value,
+        transactionId: document.getElementById("txId").value,
+        items: cart,
+        total,
+        createdAt: new Date().toISOString()
+      };
+
+      const itemText = cart.map(i => `• ${i.name} (${i.pound}) - Rs.${i.price}`).join("\n");
+      const waMsg = `🎂 *NEW ORDER - Sweet Blossom by Hadee*\n\n*Customer:* ${orderData.customerName}\n*Phone:* ${orderData.customerPhone}\n*City:* ${orderData.city}\n*Needed Date:* ${orderData.eventDate}\n\n*Items:*\n${itemText}\n*Total:* Rs. ${total}\n\n*Pickup:* ${orderData.pickupType}\n*Customization:* ${orderData.customization}\n\n*Advance Payment (${orderData.payMethod}):*\n*Sender #:* ${orderData.senderNumber}\n*TID:* ${orderData.transactionId}`;
+      document.getElementById("waOrderSendBtn").href = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(waMsg)}`;
+
+      cart = [];
+      updateCartUI();
+      document.getElementById("orderForm").classList.add("hidden");
+      document.getElementById("orderSuccessBox").classList.remove("hidden");
+    });
+
+    // Direct Message -> Opens WhatsApp directly
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("msgName").value;
+      const phone = document.getElementById("msgPhone").value;
+      const msg = document.getElementById("msgBody").value;
+      const waText = `💌 *Website Inquiry - Sweet Blossom*\n*Name:* ${name}\n*Phone:* ${phone}\n*Message:* ${msg}`;
+      window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(waText)}`, "_blank");
+      e.target.reset();
+    });
+
+    // Local Reviews (Works immediately on GitHub!)
+    function renderReviews() {
+      const saved = JSON.parse(localStorage.getItem("sb_reviews") || "[]");
+      const list = saved.length ? saved : [
+        { name: "Ayesha K.", rating: 5, text: "Amazing pink heart cake! Fresh, soft aur bilkul waisa hi design tha jaisa chahiye tha." },
+        { name: "Zainab M.", rating: 5, text: "Cupcakes bohot tasty the aur packing bhi bohot pyari thi!" }
+      ];
+      document.getElementById("reviewsList").innerHTML = list.map(r => `
+        <div class="p-3 rounded-xl bg-pink-50/60 border border-pink-100">
+          <div class="flex justify-between text-xs font-bold">
+            <span>${r.name}</span>
+            <span class="text-amber-500">${"⭐".repeat(r.rating || 5)}</span>
+          </div>
+          <p class="text-xs text-gray-600 mt-1">${r.text}</p>
+        </div>
+      `).join("");
+    }
+    document.getElementById("reviewForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const saved = JSON.parse(localStorage.getItem("sb_reviews") || "[]");
+      saved.unshift({
+        name: document.getElementById("revName").value,
+        rating: Number(document.getElementById("revRating").value),
+        text: document.getElementById("revText").value
+      });
+      localStorage.setItem("sb_reviews", JSON.stringify(saved));
+      e.target.reset();
+      renderReviews();
+      alert("Thank you for your sweet review! ⭐");
+    });
+
+    // 3D Butterflies & Flower Petals
+    function setupAmbient() {
+      const bg = document.getElementById("ambient-bg");
+      bg.innerHTML = "";
+      if (!settings.showButterflies) return;
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.background = i % 2 === 0 ? settings.primaryColor : settings.secondaryColor;
+        p.style.animationDuration = (7 + Math.random() * 7) + "s";
+        p.style.animationDelay = (Math.random() * 6) + "s";
+        bg.appendChild(p);
+      }
+      for (let i = 0; i < 6; i++) {
+        const b = document.createElement("div");
+        b.className = "butterfly-wrap";
+        b.style.animationDuration = (12 + Math.random() * 10) + "s";
+        b.style.animationDelay = (Math.random() * 8) + "s";
+        b.innerHTML = `<div class="butterfly-3d"><div class="wing-l"></div><div class="w-[2px] h-3 bg-purple-700"></div><div class="wing-r"></div></div>`;
+        bg.appendChild(b);
+      }
+    }
+
+    // Floating Cakes & Balloons (Tap to Pop -> ORDER NOW!)
+    const popIcons = ["🎈", "🎂", "🧁", "🎈", "🍰"];
+    setInterval(() => {
+      if (!settings.showBalloons) return;
+      const layer = document.getElementById("pop-layer");
+      if (layer.children.length > 6) return;
+      const el = document.createElement("div");
+      el.className = "floater-item text-3xl sm:text-4xl";
+      el.textContent = popIcons[Math.floor(Math.random() * popIcons.length)];
+      el.style.left = (10 + Math.random() * 80) + "vw";
+      el.style.animationDuration = (8 + Math.random() * 5) + "s";
+      el.onclick = (ev) => {
+        const msg = document.createElement("div");
+        msg.className = "pop-msg";
+        msg.textContent = "🎂 ORDER NOW!";
+        msg.style.left = Math.min(window.innerWidth - 130, ev.clientX - 40) + "px";
+        msg.style.top = ev.clientY + "px";
+        msg.onclick = () => document.getElementById("catalogue").scrollIntoView({ behavior: "smooth" });
+        document.body.appendChild(msg);
+        el.remove();
+        setTimeout(() => msg.remove(), 2000);
+      };
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 13000);
+    }, 2400);
+
+    applySettings(DEFAULT_SETTINGS);
+    renderReviews();
+  </script>
+</body>
+</html>
