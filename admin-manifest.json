@@ -1,0 +1,26 @@
+{
+  "id": "./admin.html",
+  "name": "Sweet Blossom Admin",
+  "short_name": "SB Admin",
+  "description": "Owner Admin App for Sweet Blossom by Hadee Bakery",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7ede2",
+  "theme_color": "#6d4c3d",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2682/2682446.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2682/2682446.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
