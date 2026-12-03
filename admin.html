@@ -145,6 +145,7 @@
       if (!window._fbLoaded) window.showStatus("Firebase abhi load ho raha hai—5 second wait karke dobara dabayein (ya Chrome refresh karein)!", true);
     };
     window.onerror = function(msg) { window.showStatus("Error: " + msg, true); };
+    if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
   </script>
 
   <script type="module">
