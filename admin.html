@@ -205,4 +205,171 @@
       };
 
       const ADMIN_EMAILS = ["babarazam1214@gmail.com", "sweet.blossom.hadee2007@gmail.com"];
-      const DEFAULT_SETTINGS = {storeName:"Sweet Blossom by Hadee",tagline:"Just for you • Artisan Bakery",story:"Freshly crafted brownies, cookies, tea cakes, cupcakes & celebration cakes baked with pure ingredients.",about:"Sweet Blossom by Hadee is a home-based artisan bakery.",primaryColor:"#6d4c3d",secondaryColor:"#c59b76",bgColor:"#f7ede2",designStyle:"editorial",gridCols:2,maxRows:0,showButterflies:tru
+      const DEFAULT_SETTINGS = {storeName:"Sweet Blossom by Hadee",tagline:"Just for you • Artisan Bakery",story:"Freshly crafted brownies, cookies, tea cakes, cupcakes & celebration cakes baked with pure ingredients.",about:"Sweet Blossom by Hadee is a home-based artisan bakery.",primaryColor:"#6d4c3d",secondaryColor:"#c59b76",bgColor:"#f7ede2",designStyle:"editorial",gridCols:2,maxRows:0,showButterflies:true,showBalloons:true,videoUrl:"./video.mp4",topBanner:"",wallpaper:"",paymentTitle:"Sweet Blossom Official",paymentNumber:"03025148915"};
+
+      const app = initializeApp(FIREBASE_CONFIG);
+      const auth = authMod.initializeAuth(app, { persistence: authMod.browserLocalPersistence, popupRedirectResolver: authMod.browserPopupRedirectResolver });
+      const db = fsMod.initializeFirestore(app, { experimentalForceLongPolling: true });
+
+      window._fbLoaded = true;
+      window.showStatus("Ready (v8)! Apna Gmail aur Password daal kar Login dabayein.", false);
+
+      let listenersStarted = false, currentSettings = { ...DEFAULT_SETTINGS };
+      const $ = id => document.getElementById(id);
+
+      function openDashboard(user) {
+        if (!user || !ADMIN_EMAILS.includes((user.email || "").toLowerCase())) { if (user) authMod.signOut(auth); return window.showStatus("Access Denied!", true); }
+        $("loginScreen").style.display = "none"; $("adminPanel").style.display = "block"; $("adminPanel").classList.remove("hidden");
+        $("userEmailEl").textContent = user.email.toLowerCase() === "babarazam1214@gmail.com" ? "Muneeb (Owner)" : user.email;
+        $("custLinkInput").value = location.href.split("?")[0].replace("admin.html", "index.html");
+        $("adminLinkInput").value = location.href.split("?")[0];
+        if (!listenersStarted) { listenersStarted = true; initListeners(); }
+      }
+
+      window.handleAuthClick = async (mode) => {
+        if (mode === "google") { try { const c = await authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider()); openDashboard(c.user); } catch (e) { window.showStatus("Google Error: " + e.message, true); } return; }
+        const em = $("emailInp").value.trim().toLowerCase(), pw = $("passInp").value;
+        if (!ADMIN_EMAILS.includes(em)) return window.showStatus("Yeh Gmail allowed nahi hai!", true);
+        if (pw.length < 6) return window.showStatus("Password kam se kam 6 letters ka likhein.", true);
+        window.showStatus("Connect ho raha hai...");
+        try {
+          const fn = mode === "register" ? authMod.createUserWithEmailAndPassword : authMod.signInWithEmailAndPassword;
+          const cred = await fn(auth, em, pw); openDashboard(cred.user);
+        } catch (e) {
+          if (e.code === "auth/invalid-credential" || e.code === "auth/user-not-found") window.showStatus("Password ghalat hai, ya 'First Time? Set Password' dabayein!", true);
+          else if (e.code === "auth/email-already-in-use") window.showStatus("Account bana hai—ab 'Login' dabayein!", true);
+          else window.showStatus("Error: " + e.message, true);
+        }
+      };
+
+      window.doLogout = () => { authMod.signOut(auth); $("adminPanel").style.display = "none"; $("loginScreen").style.display = "flex"; };
+      authMod.onAuthStateChanged(auth, u => { if (u) openDashboard(u); });
+
+      window.previewProdFile = inp => { if (inp.files[0]) { $("pPreviewImg").src = URL.createObjectURL(inp.files[0]); $("pPreviewImg").classList.remove("hidden"); } };
+      window.previewWpFile = inp => { if (inp.files[0]) { $("sWallpaperPreview").src = URL.createObjectURL(inp.files[0]); $("sWallpaperPreview").classList.remove("hidden"); } };
+      window.previewBannerFile = inp => { if (inp.files[0]) { $("sBannerPreview").src = URL.createObjectURL(inp.files[0]); $("sBannerPreview").classList.remove("hidden"); } };
+
+      const KG_STEPS = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10];
+      window.setUnitType = (ut) => {
+        $("pUnitType").value = ut;
+        document.querySelectorAll(".unit-btn").forEach(b => {
+          const on = b.dataset.u === ut;
+          b.className = `unit-btn py-2 px-2 rounded-xl font-bold border ${on ? 'bg-[#6d4c3d] text-white' : 'bg-white text-gray-700'}`;
+        });
+        $("kgSection").classList.toggle("hidden", ut !== "kg" && ut !== "both");
+        $("poundsSection").classList.toggle("hidden", ut !== "pounds" && ut !== "both");
+        $("simplePriceBox").classList.toggle("hidden", ut !== "piece" && ut !== "standard");
+        $("simpleRateLabel").textContent = ut === "piece" ? "1 Piece Rate (Rs.):" : "Fixed Item Price (Rs.):";
+        if (ut === "kg" || ut === "both") window.renderKgBoxes();
+        if (ut === "pounds" || ut === "both") window.renderPoundBoxes();
+      };
+
+      window.renderKgBoxes = () => {
+        const maxKg = Number($("pMaxKg").value);
+        $("kgGrid").innerHTML = KG_STEPS.filter(k => k <= maxKg).map(k => `<div><label class="text-[10px] font-bold">${k} kg (Rs)</label><input id="kg-${k}" type="number" class="w-full px-2 py-1 border rounded bg-white text-xs"/></div>`).join("");
+      };
+      window.autoFillKg = () => {
+        const maxKg = Number($("pMaxKg").value), b = Number($("pBaseKgPrice").value) || 2000;
+        KG_STEPS.filter(k => k <= maxKg).forEach(k => { const el = $(`kg-${k}`); if (el) el.value = Math.round(b * k); });
+      };
+
+      window.renderPoundBoxes = () => {
+        const min = Number($("pMinLb").value), max = Number($("pMaxLb").value), tiers = $("pCreamTiers").checked;
+        $("highCreamBox").classList.toggle("hidden", !tiers);
+        let nHtml = "", hHtml = "";
+        for (let i = min; i <= max; i++) {
+          nHtml += `<div><label class="text-[10px] font-bold">${i} lb (Rs)</label><input id="nLb-${i}" type="number" class="w-full px-2 py-1 border rounded bg-white text-xs"/></div>`;
+          if (tiers) hHtml += `<div><label class="text-[10px] font-bold">${i} lb (Rs)</label><input id="hLb-${i}" type="number" class="w-full px-2 py-1 border rounded bg-white text-xs"/></div>`;
+        }
+        $("normalPoundsGrid").innerHTML = nHtml; $("highPoundsGrid").innerHTML = hHtml;
+      };
+      window.autoFillTier = t => {
+        const min = Number($("pMinLb").value), max = Number($("pMaxLb").value), b = Number($(t === 'n' ? "pBasePrice" : "pHighBasePrice").value) || 1500;
+        for (let i = min; i <= max; i++) { const el = $(`${t}Lb-${i}`); if (el) el.value = b * i; }
+      };
+      window.setUnitType("kg");
+
+      function initListeners() {
+        fsMod.onSnapshot(fsMod.doc(db, "settings", "main"), s => {
+          currentSettings = s.exists() ? { ...DEFAULT_SETTINGS, ...s.data() } : { ...DEFAULT_SETTINGS };
+          $("sPrimary").value = currentSettings.primaryColor; $("sSecondary").value = currentSettings.secondaryColor; $("sBg").value = currentSettings.bgColor;
+          $("sDesignStyle").value = currentSettings.designStyle || "editorial"; $("sGridCols").value = currentSettings.gridCols; $("sMaxRows").value = currentSettings.maxRows;
+          $("sButterflies").checked = currentSettings.showButterflies; $("sBalloons").checked = currentSettings.showBalloons;
+          $("sVideoUrl").value = currentSettings.videoUrl || "./video.mp4"; $("sName").value = currentSettings.storeName; $("sTagline").value = currentSettings.tagline;
+          $("sStory").value = currentSettings.story; $("sAbout").value = currentSettings.about;
+          $("sPayTitle").value = currentSettings.paymentTitle || "Sweet Blossom Official"; $("sPayNum").value = currentSettings.paymentNumber;
+          if (currentSettings.topBanner) { $("sBannerPreview").src = currentSettings.topBanner; $("sBannerPreview").classList.remove("hidden"); }
+          if (currentSettings.wallpaper) { $("sWallpaperPreview").src = currentSettings.wallpaper; $("sWallpaperPreview").classList.remove("hidden"); }
+        });
+
+        fsMod.onSnapshot(fsMod.collection(db, "products"), snap => {
+          $("adminProductsList").innerHTML = snap.docs.map(d => { const p = { id: d.id, ...d.data() }; const ut = p.unitType || (p.maxPounds > 0 ? "pounds" : "standard"); return `<div class="flex items-center justify-between p-2 border rounded-xl"><div class="flex items-center gap-2"><img src="${p.image}" class="w-11 h-11 rounded-lg object-cover"/><div><b>${p.featured ? '⭐ ' : ''}${p.name}</b><p class="text-gray-500">${p.category} • Rs.${p.basePrice} / ${ut}</p></div></div><div class="flex gap-1"><button onclick='window.editProd(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="px-2 py-1 bg-blue-50 text-blue-600 rounded">Edit</button><button onclick="window.delDoc('products','${p.id}')" class="px-2 py-1 bg-red-50 text-red-600 rounded">Del</button></div></div>`; }).join("");
+        });
+
+        fsMod.onSnapshot(fsMod.query(fsMod.collection(db, "orders"), fsMod.orderBy("createdAt", "desc")), snap => {
+          $("ordersList").innerHTML = snap.empty ? `<p class="text-gray-400">Abhi koi order nahi aya.</p>` : snap.docs.map(d => { const o = d.data(); return `<div class="p-3 rounded-xl border bg-stone-50 space-y-1"><div class="flex justify-between font-bold text-[#6d4c3d]"><span>${o.customerName} (${o.customerPhone})</span><span>Rs.${o.total}</span></div><p><b>Items:</b> ${(o.items||[]).map(i=>`${i.name} (${i.pound})`).join(", ")}</p><p><b>City:</b> ${o.city} | <b>Date:</b> ${o.eventDate} | <b>Pickup:</b> ${o.pickupType}</p><p><b>Custom:</b> ${o.customization} | <b>${o.payMethod}:</b> ${o.senderNumber} (TID: ${o.transactionId})</p>${o.screenshot?`<img src="${o.screenshot}" class="h-24 rounded border"/>`:""}<div class="flex items-center gap-2 pt-1"><select onchange="window.updateOrderStatus('${d.id}',this.value)" class="px-2 py-1 border rounded bg-white">${["Pending Verification","Payment Verified","Baking","Ready","Completed"].map(st=>`<option ${o.status===st?'selected':''}>${st}</option>`).join("")}</select><button onclick="window.delDoc('orders','${d.id}')" class="text-red-500 ml-auto">Delete</button></div></div>`; }).join("");
+        });
+
+        fsMod.onSnapshot(fsMod.query(fsMod.collection(db, "messages"), fsMod.orderBy("createdAt", "desc")), snap => { $("messagesList").innerHTML = snap.docs.map(d => `<div class="p-2 border rounded-xl flex justify-between"><span><b>${d.data().name} (${d.data().phone}):</b> ${d.data().message}</span><button onclick="window.delDoc('messages','${d.id}')" class="text-red-500">✕</button></div>`).join(""); });
+        fsMod.onSnapshot(fsMod.query(fsMod.collection(db, "reviews"), fsMod.orderBy("createdAt", "desc")), snap => { $("adminReviewsList").innerHTML = snap.docs.map(d => `<div class="p-2 border rounded-xl flex justify-between"><span><b>${d.data().name}</b> (${d.data().rating}★): ${d.data().text}</span><button onclick="window.delDoc('reviews','${d.id}')" class="text-red-500">Del</button></div>`).join(""); });
+
+        $("productForm").addEventListener("submit", async e => {
+          e.preventDefault(); const id = $("editProdId").value, file = $("pFile").files[0]; let img = $("pExistingImg").value;
+          if (file) img = await compressImg(file, 600, 0.72); if (!img) return alert("Gallery se photo upload karein!");
+          const ut = $("pUnitType").value, featured = $("pFeatured").checked;
+          let minPounds = 0, maxPounds = 0, maxKg = 0, hasCreamTiers = false, basePrice = 0, baseKgPrice = 0, highBasePrice = 0, normalPrices = {}, highPrices = {}, kgPrices = {};
+          if (ut === "kg" || ut === "both") {
+            maxKg = Number($("pMaxKg").value); baseKgPrice = Number($("pBaseKgPrice").value) || 2000;
+            KG_STEPS.filter(k => k <= maxKg).forEach(k => { kgPrices[String(k)] = Number($(`kg-${k}`)?.value) || Math.round(baseKgPrice * k); });
+            basePrice = baseKgPrice;
+          }
+          if (ut === "pounds" || ut === "both") {
+            minPounds = Number($("pMinLb").value); maxPounds = Number($("pMaxLb").value); hasCreamTiers = $("pCreamTiers").checked;
+            basePrice = Number($("pBasePrice").value) || 1500; highBasePrice = Number($("pHighBasePrice").value) || basePrice;
+            for (let i = minPounds; i <= maxPounds; i++) {
+              normalPrices[i] = Number($(`nLb-${i}`)?.value) || (basePrice * i);
+              if (hasCreamTiers) highPrices[i] = Number($(`hLb-${i}`)?.value) || (highBasePrice * i);
+            }
+          }
+          if (ut === "piece" || ut === "standard") basePrice = Number($("pSimplePrice").value) || 250;
+          const data = { name: $("pName").value, category: $("pCat").value, details: $("pDetails").value, image: img, unitType: ut, featured, minPounds, maxPounds, maxKg, hasPounds: ut === "pounds" || ut === "both", hasCreamTiers, basePrice, baseKgPrice, highBasePrice, normalPrices, highPrices, kgPrices };
+          if (id) await fsMod.updateDoc(fsMod.doc(db, "products", id), data); else await fsMod.addDoc(fsMod.collection(db, "products"), data);
+          window.resetProdForm(); alert("Item Saved & Synced!");
+        });
+
+        window.saveSettings = async () => {
+          const wpFile = $("sWallpaperFile").files[0], bnFile = $("sBannerFile").files[0];
+          let wallpaper = currentSettings.wallpaper || "", topBanner = currentSettings.topBanner || "";
+          if (wpFile) wallpaper = await compressImg(wpFile, 900, 0.65);
+          if (bnFile) topBanner = await compressImg(bnFile, 900, 0.65);
+          await fsMod.setDoc(fsMod.doc(db, "settings", "main"), { ...currentSettings, primaryColor: $("sPrimary").value, secondaryColor: $("sSecondary").value, bgColor: $("sBg").value, designStyle: $("sDesignStyle").value, gridCols: Number($("sGridCols").value), maxRows: Number($("sMaxRows").value), showButterflies: $("sButterflies").checked, showBalloons: $("sBalloons").checked, videoUrl: $("sVideoUrl").value || "./video.mp4", storeName: $("sName").value, tagline: $("sTagline").value, story: $("sStory").value, about: $("sAbout").value, paymentTitle: $("sPayTitle").value, paymentNumber: $("sPayNum").value, topBanner, wallpaper });
+          alert("Settings Saved & Synced!");
+        };
+        window.updateOrderStatus = (id, status) => fsMod.updateDoc(fsMod.doc(db, "orders", id), { status });
+        window.delDoc = (col, id) => { if (confirm("Delete?")) fsMod.deleteDoc(fsMod.doc(db, col, id)); };
+      }
+
+      window.showTab = t => { document.querySelectorAll(".tab-sec").forEach(s => s.classList.add("hidden")); $(`tab-${t}`).classList.remove("hidden"); document.querySelectorAll(".tab-btn").forEach(b => { const a = b.dataset.tab === t; b.className = `tab-btn px-3 py-2 rounded-xl whitespace-nowrap ${a ? 'bg-[#6d4c3d] text-white' : 'bg-white text-gray-600'}`; }); };
+      window.editProd = p => {
+        $("editProdId").value = p.id; $("pName").value = p.name; $("pCat").value = p.category; $("pDetails").value = p.details || ""; $("pExistingImg").value = p.image; $("pPreviewImg").src = p.image; $("pPreviewImg").classList.remove("hidden");
+        const ut = p.unitType || (p.maxPounds > 0 ? "pounds" : "standard"); $("pFeatured").checked = p.featured !== false;
+        $("pBasePrice").value = p.basePrice || ""; $("pBaseKgPrice").value = p.baseKgPrice || p.basePrice || ""; $("pSimplePrice").value = p.basePrice || ""; $("pHighBasePrice").value = p.highBasePrice || p.basePrice || "";
+        $("pMaxKg").value = p.maxKg || 3; $("pMinLb").value = p.minPounds || 1; $("pMaxLb").value = p.maxPounds || 3; $("pCreamTiers").checked = !!p.hasCreamTiers;
+        window.setUnitType(ut);
+        KG_STEPS.forEach(k => { if ($(`kg-${k}`) && p.kgPrices) $(`kg-${k}`).value = p.kgPrices[String(k)] || ""; });
+        for (let i = Number($("pMinLb").value); i <= Number($("pMaxLb").value); i++) {
+          if ($(`nLb-${i}`)) $(`nLb-${i}`).value = (p.normalPrices && p.normalPrices[i]) || "";
+          if ($(`hLb-${i}`)) $(`hLb-${i}`).value = (p.highPrices && p.highPrices[i]) || "";
+        }
+        scrollTo({ top: 0, behavior: "smooth" });
+      };
+      window.resetProdForm = () => { $("productForm").reset(); $("editProdId").value = ""; $("pExistingImg").value = ""; $("pPreviewImg").classList.add("hidden"); window.setUnitType("kg"); };
+      window.setPreset = (p, s, b) => { $("sPrimary").value = p; $("sSecondary").value = s; $("sBg").value = b; };
+      window.shareLink = (id, m) => window.open(`https://wa.me/?text=${encodeURIComponent(m + " " + $(id).value)}`, "_blank");
+      function compressImg(f, maxW = 600, q = 0.7) { return new Promise(res => { const r = new FileReader(); r.onload = e => { const i = new Image(); i.onload = () => { const s = Math.min(1, maxW / i.width), c = document.createElement("canvas"); c.width = i.width * s; c.height = i.height * s; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q)); }; i.src = e.target.result; }; r.readAsDataURL(f); }); }
+    } catch (err) {
+      window.showStatus("Firebase Load Error: " + err.message, true);
+    }
+  </script>
+</body>
+</html>
