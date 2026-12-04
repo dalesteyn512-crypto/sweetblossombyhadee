@@ -15,7 +15,7 @@
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-amber-900/15 text-center space-y-4">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#6d4c3d] to-[#c59b76] text-white flex items-center justify-center text-2xl font-bold shadow">SB</div>
-      <h1 class="serif-ed text-3xl font-bold text-[#6d4c3d]">Sweet Blossom Owner <span class="text-xs font-sans bg-amber-100 px-2 py-0.5 rounded-full">v6</span></h1>
+      <h1 class="serif-ed text-3xl font-bold text-[#6d4c3d]">Sweet Blossom Owner <span class="text-xs font-sans bg-amber-100 px-2 py-0.5 rounded-full">v8</span></h1>
       <p class="text-[11px] text-gray-500">Muneeb & Sweet Blossom Owner Access Only</p>
       <div class="space-y-2 text-left">
         <input id="emailInp" type="email" placeholder="Owner Gmail likhein" class="w-full px-3 py-2.5 rounded-xl border text-xs" />
@@ -26,24 +26,24 @@
         </div>
       </div>
       <button onclick="window.handleAuthClick('google')" type="button" class="w-full py-2.5 rounded-xl border bg-white text-gray-700 font-bold text-xs">Sign In with Google</button>
-      <p id="statusMsg" class="text-xs p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200">Loading Firebase v6...</p>
+      <p id="statusMsg" class="text-xs p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200">Loading Firebase v8...</p>
     </div>
   </div>
 
   <div id="adminPanel" style="display:none" class="hidden max-w-4xl mx-auto p-3 space-y-4">
     <header class="bg-white rounded-2xl p-3.5 shadow-sm border border-amber-900/15 flex flex-wrap items-center justify-between gap-2">
-      <div><h1 class="serif-ed font-bold text-[#6d4c3d] text-xl">Sweet Blossom Owner App</h1><p id="userEmailEl" class="text-[11px] text-gray-500"></p></div>
+      <div><h1 class="serif-ed font-bold text-[#6d4c3d] text-xl">Sweet Blossom Owner App <span class="text-[10px] bg-amber-100 px-1.5 py-0.5 rounded">v8</span></h1><p id="userEmailEl" class="text-[11px] text-gray-500"></p></div>
       <div class="flex items-center gap-2">
         <a href="./index.html?from=admin" class="px-3 py-1.5 bg-[#6d4c3d] text-white rounded-xl text-xs font-bold shadow">Customer Website Dekho →</a>
-        <button id="logoutBtn" onclick="window.doLogout()" class="px-3 py-1.5 bg-stone-100 rounded-xl text-xs font-semibold">Logout</button>
+        <button onclick="window.doLogout()" class="px-3 py-1.5 bg-stone-100 rounded-xl text-xs font-semibold">Logout</button>
       </div>
     </header>
 
     <nav class="flex gap-1.5 overflow-x-auto pb-1 text-xs font-semibold">
       <button onclick="showTab('orders')" class="tab-btn px-3 py-2 rounded-xl bg-[#6d4c3d] text-white whitespace-nowrap" data-tab="orders">Orders & Msgs</button>
-      <button onclick="showTab('products')" class="tab-btn px-3 py-2 rounded-xl bg-white text-gray-600 whitespace-nowrap" data-tab="products">Menu & Prices</button>
+      <button onclick="showTab('products')" class="tab-btn px-3 py-2 rounded-xl bg-white text-gray-600 whitespace-nowrap" data-tab="products">Menu & Units (Pound/KG)</button>
       <button onclick="showTab('layout')" class="tab-btn px-3 py-2 rounded-xl bg-white text-gray-600 whitespace-nowrap" data-tab="layout">Themes & Design</button>
-      <button onclick="showTab('story')" class="tab-btn px-3 py-2 rounded-xl bg-white text-gray-600 whitespace-nowrap" data-tab="story">Video, Story & Wallpaper</button>
+      <button onclick="showTab('story')" class="tab-btn px-3 py-2 rounded-xl bg-white text-gray-600 whitespace-nowrap" data-tab="story">Banners, Video & Story</button>
       <button onclick="showTab('reviews')" class="tab-btn px-3 py-2 rounded-xl bg-white text-gray-600 whitespace-nowrap" data-tab="reviews">Reviews</button>
       <button onclick="showTab('share')" class="tab-btn px-3 py-2 rounded-xl bg-white text-gray-600 whitespace-nowrap" data-tab="share">Share & APK</button>
     </nav>
@@ -55,32 +55,74 @@
 
     <section id="tab-products" class="tab-sec hidden space-y-4">
       <form id="productForm" class="bg-white rounded-2xl p-4 shadow-sm space-y-3 text-xs">
-        <h2 class="font-bold text-[#6d4c3d] text-sm">Add / Edit Item (Unlimited Items)</h2>
+        <h2 class="font-bold text-[#6d4c3d] text-sm">Add / Edit Item (Cakes, Brownies, Cookies, Tea Cake, Cupcakes)</h2>
         <input type="hidden" id="editProdId" />
         <div class="grid sm:grid-cols-2 gap-2">
-          <input id="pName" required placeholder="Item Name (e.g. Velvet Rose Cake)" class="px-3 py-2 rounded-xl border" />
-          <input id="pCat" required placeholder="Category (Cakes, Cupcakes, Cookies)" class="px-3 py-2 rounded-xl border" />
+          <input id="pName" required placeholder="Item Name (e.g. Fudge Brownies)" class="px-3 py-2 rounded-xl border" />
+          <input id="pCat" required placeholder="Category (Brownies, Cookies, Tea Cakes, Cupcakes, Cakes)" class="px-3 py-2 rounded-xl border" />
         </div>
         <textarea id="pDetails" rows="2" placeholder="Item details..." class="w-full px-3 py-2 rounded-xl border"></textarea>
         <div class="bg-stone-50 p-3 rounded-xl flex items-center justify-between gap-3">
           <div><label for="pFile" class="inline-block px-4 py-2 rounded-xl bg-[#6d4c3d] text-white font-bold cursor-pointer">📷 Upload Photo from Gallery</label><input id="pFile" type="file" accept="image/*" class="hidden" onchange="previewProdFile(this)" /><input type="hidden" id="pExistingImg" /></div>
           <img id="pPreviewImg" class="w-14 h-14 rounded-xl object-cover hidden border" />
         </div>
+
+        <!-- Clear Unit Buttons (Pound, KG, Both, Piece, Fixed) -->
         <div class="bg-amber-50/70 p-3 rounded-xl space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="font-bold block mb-1">Min Pounds:</label><select id="pMinLb" onchange="renderPoundBoxes()" class="w-full px-2 py-1.5 border rounded-lg bg-white"><option value="0">0 (No Pounds)</option><option value="1" selected>1 Pound</option><option value="2">2 Pounds</option><option value="3">3 Pounds</option></select></div>
-            <div><label class="font-bold block mb-1">Max Pounds (1–10):</label><select id="pMaxLb" onchange="renderPoundBoxes()" class="w-full px-2 py-1.5 border rounded-lg bg-white"><option value="0">0 (No Pounds)</option><option value="1">1 lb</option><option value="2">2 lbs</option><option value="3" selected>3 lbs</option><option value="4">4 lbs</option><option value="5">5 lbs</option><option value="6">6 lbs</option><option value="7">7 lbs</option><option value="8">8 lbs</option><option value="9">9 lbs</option><option value="10">10 lbs</option></select></div>
+          <label class="font-bold block">Select Unit (Pound / KG / Both / Piece):</label>
+          <input type="hidden" id="pUnitType" value="kg" />
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+            <button type="button" onclick="setUnitType('kg')" class="unit-btn py-2 px-2 rounded-xl font-bold border bg-[#6d4c3d] text-white" data-u="kg">⚖️ KG (kg)</button>
+            <button type="button" onclick="setUnitType('pounds')" class="unit-btn py-2 px-2 rounded-xl font-bold border bg-white text-gray-700" data-u="pounds">🎂 Pounds (lb)</button>
+            <button type="button" onclick="setUnitType('both')" class="unit-btn py-2 px-2 rounded-xl font-bold border bg-white text-gray-700" data-u="both">🔄 Both (lb + KG)</button>
+            <button type="button" onclick="setUnitType('piece')" class="unit-btn py-2 px-2 rounded-xl font-bold border bg-white text-gray-700" data-u="piece">🧁 Per Piece</button>
+            <button type="button" onclick="setUnitType('standard')" class="unit-btn py-2 px-2 rounded-xl font-bold border bg-white text-gray-700" data-u="standard">📦 Fixed Box</button>
           </div>
-          <label class="flex items-center gap-2 font-bold pt-1"><input id="pCreamTiers" type="checkbox" checked onchange="renderPoundBoxes()" /> 2 Cream Qualities? (Normal & High Quality Cream)</label>
+          <label class="flex items-center gap-2 font-bold pt-1"><input id="pFeatured" type="checkbox" checked /> ⭐ Highlight at Top of Menu (Main Item)</label>
         </div>
-        <div class="bg-stone-50 p-3 rounded-xl space-y-2">
-          <div class="flex items-center justify-between gap-2"><span class="font-bold text-[#6d4c3d]" id="normalTitleLbl">Normal Quality Cream Prices:</span><div class="flex items-center gap-1"><input id="pBasePrice" type="number" required placeholder="1 lb Price" class="w-24 px-2 py-1 border rounded-lg bg-white" /><button type="button" onclick="autoFillTier('n')" class="px-2 py-1 bg-stone-700 text-white rounded-lg text-[10px]">Auto-Fill</button></div></div>
+
+        <!-- Simple Price Box (Piece / Fixed) -->
+        <div id="simplePriceBox" class="hidden bg-stone-50 p-3 rounded-xl flex items-center justify-between gap-2">
+          <span class="font-bold text-[#6d4c3d]" id="simpleRateLabel">1 Piece Rate (Rs.):</span>
+          <input id="pSimplePrice" type="number" placeholder="e.g. 250" class="w-32 px-3 py-1.5 border rounded-lg bg-white font-bold" />
+        </div>
+
+        <!-- KG Pricing Section (Cookies, Brownies, Cakes in KG) -->
+        <div id="kgSection" class="bg-amber-50 p-3 rounded-xl space-y-2 border border-amber-200">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-amber-950">⚖️ Kilogram (KG) Rates:</span>
+            <div class="flex items-center gap-1.5">
+              <select id="pMaxKg" onchange="renderKgBoxes()" class="px-2 py-1 border rounded-lg bg-white font-semibold">
+                <option value="2">Max 2 kg</option><option value="3" selected>Max 3 kg</option><option value="5">Max 5 kg</option><option value="10">Max 10 kg</option>
+              </select>
+              <input id="pBaseKgPrice" type="number" placeholder="1 KG Rate" class="w-24 px-2 py-1 border rounded-lg bg-white font-bold" />
+              <button type="button" onclick="autoFillKg()" class="px-2 py-1 bg-amber-800 text-white rounded text-[10px]">Auto-Fill</button>
+            </div>
+          </div>
+          <div id="kgGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+        </div>
+
+        <!-- Pounds Pricing Section (Cakes & Tea Cakes) -->
+        <div id="poundsSection" class="hidden bg-stone-50 p-3 rounded-xl space-y-2 border">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-[#6d4c3d]">🎂 Pound (lb) Rates:</span>
+            <div class="flex items-center gap-1">
+              <input id="pBasePrice" type="number" placeholder="1 lb Price" class="w-24 px-2 py-1 border rounded-lg bg-white font-bold" />
+              <button type="button" onclick="autoFillTier('n')" class="px-2 py-1 bg-stone-700 text-white rounded text-[10px]">Auto-Fill</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="font-bold block mb-1">Min Pounds:</label><select id="pMinLb" onchange="renderPoundBoxes()" class="w-full px-2 py-1.5 border rounded-lg bg-white"><option value="1" selected>1 Pound</option><option value="2">2 Pounds</option><option value="3">3 Pounds</option></select></div>
+            <div><label class="font-bold block mb-1">Max Pounds (1–10):</label><select id="pMaxLb" onchange="renderPoundBoxes()" class="w-full px-2 py-1.5 border rounded-lg bg-white"><option value="1">1 lb</option><option value="2">2 lbs</option><option value="3" selected>3 lbs</option><option value="4">4 lbs</option><option value="5">5 lbs</option><option value="6">6 lbs</option><option value="7">7 lbs</option><option value="8">8 lbs</option><option value="9">9 lbs</option><option value="10">10 lbs</option></select></div>
+          </div>
+          <label class="flex items-center gap-2 font-bold"><input id="pCreamTiers" type="checkbox" onchange="renderPoundBoxes()" /> 2 Cream Qualities? (Normal & High Quality Cream)</label>
           <div id="normalPoundsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+          <div id="highCreamBox" class="hidden bg-amber-50 p-2.5 rounded-xl space-y-2">
+            <div class="flex items-center justify-between"><span class="font-bold text-amber-900">High Quality Cream:</span><div class="flex gap-1"><input id="pHighBasePrice" type="number" placeholder="1 lb Price" class="w-24 px-2 py-1 border rounded bg-white" /><button type="button" onclick="autoFillTier('h')" class="px-2 py-1 bg-amber-800 text-white rounded text-[10px]">Auto-Fill</button></div></div>
+            <div id="highPoundsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+          </div>
         </div>
-        <div id="highCreamBox" class="bg-amber-50 p-3 rounded-xl space-y-2">
-          <div class="flex items-center justify-between gap-2"><span class="font-bold text-amber-900">High Quality Cream Prices:</span><div class="flex items-center gap-1"><input id="pHighBasePrice" type="number" placeholder="1 lb Price" class="w-24 px-2 py-1 border rounded-lg bg-white" /><button type="button" onclick="autoFillTier('h')" class="px-2 py-1 bg-amber-800 text-white rounded-lg text-[10px]">Auto-Fill</button></div></div>
-          <div id="highPoundsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
-        </div>
+
         <div class="flex gap-2"><button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#6d4c3d] text-white font-bold">Save Item</button><button type="button" onclick="resetProdForm()" class="px-4 py-2.5 rounded-xl bg-stone-100 font-semibold">Clear</button></div>
       </form>
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2"><h2 class="font-bold text-sm">All Menu Items</h2><div id="adminProductsList" class="space-y-2 text-xs"></div></div>
@@ -110,16 +152,20 @@
     </section>
 
     <section id="tab-story" class="tab-sec hidden bg-white rounded-2xl p-4 shadow-sm space-y-3 text-xs">
-      <h2 class="font-bold text-[#6d4c3d] text-sm">Video, Story, Wallpaper & Payment</h2>
+      <h2 class="font-bold text-[#6d4c3d] text-sm">Top Banner, Video, Story & Wallpaper</h2>
+      <div class="bg-amber-50 p-3 rounded-xl flex items-center justify-between gap-3">
+        <div><label for="sBannerFile" class="inline-block px-4 py-2 rounded-xl bg-amber-800 text-white font-bold cursor-pointer">🍪 Upload Top Banner (Cookies/Brownies)</label><input id="sBannerFile" type="file" accept="image/*" class="hidden" onchange="previewBannerFile(this)" /></div>
+        <img id="sBannerPreview" class="h-14 w-24 rounded-xl object-cover hidden border" />
+      </div>
+      <div class="bg-stone-50 p-3 rounded-xl flex items-center justify-between gap-3">
+        <div><label for="sWallpaperFile" class="inline-block px-4 py-2 rounded-xl bg-[#6d4c3d] text-white font-bold cursor-pointer">🖼️ Upload Wallpaper from Gallery</label><input id="sWallpaperFile" type="file" accept="image/*" class="hidden" onchange="previewWpFile(this)" /></div>
+        <img id="sWallpaperPreview" class="h-14 w-24 rounded-xl object-cover hidden border" />
+      </div>
       <div><label class="font-semibold">Baking Video Filename or Link:</label><input id="sVideoUrl" placeholder="./video.mp4" class="w-full px-3 py-2 border rounded-xl mt-1" /></div>
       <div><label class="font-semibold">Store Heading:</label><input id="sName" class="w-full px-3 py-2 border rounded-xl mt-1" /></div>
       <div><label class="font-semibold">Tagline:</label><input id="sTagline" class="w-full px-3 py-2 border rounded-xl mt-1" /></div>
       <div><label class="font-semibold">Our Story:</label><textarea id="sStory" rows="2" class="w-full px-3 py-2 border rounded-xl mt-1"></textarea></div>
       <div><label class="font-semibold">About Us:</label><textarea id="sAbout" rows="2" class="w-full px-3 py-2 border rounded-xl mt-1"></textarea></div>
-      <div class="bg-stone-50 p-3 rounded-xl flex items-center justify-between gap-3">
-        <div><label for="sWallpaperFile" class="inline-block px-4 py-2 rounded-xl bg-[#6d4c3d] text-white font-bold cursor-pointer">🖼️ Upload Wallpaper from Gallery</label><input id="sWallpaperFile" type="file" accept="image/*" class="hidden" onchange="previewWpFile(this)" /></div>
-        <img id="sWallpaperPreview" class="h-16 w-24 rounded-xl object-cover hidden border" />
-      </div>
       <div class="grid sm:grid-cols-2 gap-2"><div><label class="font-semibold">Payment Title:</label><input id="sPayTitle" class="w-full px-3 py-2 border rounded-xl mt-1" /></div><div><label class="font-semibold">Easypaisa #:</label><input id="sPayNum" class="w-full px-3 py-2 border rounded-xl mt-1" /></div></div>
       <button onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-[#6d4c3d] text-white font-bold">Save All Settings</button>
     </section>
@@ -128,24 +174,17 @@
 
     <section id="tab-share" class="tab-sec hidden bg-white rounded-2xl p-4 shadow-sm space-y-3 text-xs">
       <h2 class="font-bold text-[#6d4c3d] text-sm">Share Store & Generate APK</h2>
-      <div class="p-3 bg-stone-50 rounded-xl space-y-2"><p class="font-bold">Customer Website Link:</p><input id="custLinkInput" readonly class="w-full px-2 py-1.5 bg-white rounded border" /><button onclick="shareLink('custLinkInput','Order fresh cakes from Sweet Blossom by Hadee!')" class="px-3 py-1.5 bg-[#6d4c3d] text-white rounded-lg font-bold">Share Website on WhatsApp</button></div>
+      <div class="p-3 bg-stone-50 rounded-xl space-y-2"><p class="font-bold">Customer Website Link:</p><input id="custLinkInput" readonly class="w-full px-2 py-1.5 bg-white rounded border" /><button onclick="shareLink('custLinkInput','Order fresh brownies, cookies & cakes from Sweet Blossom by Hadee!')" class="px-3 py-1.5 bg-[#6d4c3d] text-white rounded-lg font-bold">Share Website on WhatsApp</button></div>
       <div class="p-3 bg-amber-50 rounded-xl space-y-2"><p class="font-bold">Owner Admin App Link (Sirf Muneeb & Owner ke liye):</p><input id="adminLinkInput" readonly class="w-full px-2 py-1.5 bg-white rounded border" /><div class="flex flex-wrap gap-2"><button onclick="shareLink('adminLinkInput','Sweet Blossom Owner App:')" class="px-3 py-1.5 bg-amber-800 text-white rounded-lg font-bold">Share on WhatsApp</button><a href="https://www.pwabuilder.com/" target="_blank" class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg font-bold">Generate APK File</a></div></div>
     </section>
   </div>
 
   <script>
-    window.showStatus = function(m, err) {
-      var el = document.getElementById("statusMsg");
-      if (!el) return;
-      el.textContent = m;
-      el.className = err ? "text-xs p-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200" : "text-xs p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200";
-    };
-    window._fbLoaded = false;
-    window.handleAuthClick = function() {
-      if (!window._fbLoaded) window.showStatus("Firebase abhi load ho raha hai—5 second wait karke dobara dabayein (ya Chrome refresh karein)!", true);
-    };
-    window.onerror = function(msg) { window.showStatus("Error: " + msg, true); };
-    if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
+    window.showStatus=function(m,err){var el=document.getElementById("statusMsg");if(!el)return;el.textContent=m;el.className=err?"text-xs p-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200":"text-xs p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200"};
+    window._fbLoaded=false;
+    window.handleAuthClick=function(){if(!window._fbLoaded)window.showStatus("Firebase load ho raha hai—5 second wait karke dabayein!",true)};
+    window.onerror=function(msg){window.showStatus("Error: "+msg,true)};
+    if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(function(){});
   </script>
 
   <script type="module">
@@ -166,145 +205,4 @@
       };
 
       const ADMIN_EMAILS = ["babarazam1214@gmail.com", "sweet.blossom.hadee2007@gmail.com"];
-      const DEFAULT_SETTINGS = {storeName:"Sweet Blossom by Hadee",tagline:"Just for you • Artisan Bakery",story:"Freshly crafted homemade cakes, cupcakes & cookies baked with love.",about:"Sweet Blossom by Hadee is a home-based artisan bakery.",primaryColor:"#6d4c3d",secondaryColor:"#c59b76",bgColor:"#f7ede2",designStyle:"editorial",gridCols:2,maxRows:0,showButterflies:true,showBalloons:true,videoUrl:"./video.mp4",wallpaper:"",paymentTitle:"Sweet Blossom Official",paymentNumber:"03025148915"};
-
-      const app = initializeApp(FIREBASE_CONFIG);
-      const auth = authMod.initializeAuth(app, { persistence: authMod.browserLocalPersistence, popupRedirectResolver: authMod.browserPopupRedirectResolver });
-      const db = fsMod.initializeFirestore(app, { experimentalForceLongPolling: true });
-
-      window._fbLoaded = true;
-      window.showStatus("Ready (v6)! Apna Gmail aur Password daal kar Login dabayein.", false);
-
-      let listenersStarted = false, currentSettings = { ...DEFAULT_SETTINGS };
-      const $ = id => document.getElementById(id);
-
-      function openDashboard(user) {
-        if (!user || !ADMIN_EMAILS.includes((user.email || "").toLowerCase())) {
-          if (user) authMod.signOut(auth);
-          return window.showStatus("Access Denied! Sirf allowed Gmail login kar sakti hai.", true);
-        }
-        $("loginScreen").style.display = "none";
-        $("adminPanel").style.display = "block";
-        $("adminPanel").classList.remove("hidden");
-        $("userEmailEl").textContent = user.email.toLowerCase() === "babarazam1214@gmail.com" ? "Muneeb (Owner)" : user.email;
-        $("custLinkInput").value = location.href.split("?")[0].replace("admin.html", "index.html");
-        $("adminLinkInput").value = location.href.split("?")[0];
-        if (!listenersStarted) { listenersStarted = true; initListeners(); }
-      }
-
-      window.handleAuthClick = async (mode) => {
-        if (mode === "google") {
-          window.showStatus("Google Sign-In khul raha hai...");
-          try { const c = await authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider()); openDashboard(c.user); }
-          catch (e) { window.showStatus("Google Error: " + e.message, true); }
-          return;
-        }
-        const em = $("emailInp").value.trim().toLowerCase(), pw = $("passInp").value;
-        if (!ADMIN_EMAILS.includes(em)) return window.showStatus("Yeh Gmail owner list mein allowed nahi hai!", true);
-        if (pw.length < 6) return window.showStatus("Password kam se kam 6 letters ka likhein.", true);
-        window.showStatus("Connect ho raha hai...");
-        try {
-          const fn = mode === "register" ? authMod.createUserWithEmailAndPassword : authMod.signInWithEmailAndPassword;
-          const cred = await fn(auth, em, pw);
-          openDashboard(cred.user);
-        } catch (e) {
-          if (e.code === "auth/invalid-credential" || e.code === "auth/user-not-found") window.showStatus("Password ghalat hai, ya pehli baar 'First Time? Set Password' dabayein!", true);
-          else if (e.code === "auth/email-already-in-use") window.showStatus("Account pehle se bana hai—ab 'Login' button dabayein!", true);
-          else if (e.code === "auth/operation-not-allowed") window.showStatus("Firebase Authentication -> Sign-in method mein 'Email/Password' Enable karein!", true);
-          else window.showStatus("Error: " + e.message, true);
-        }
-      };
-
-      window.doLogout = () => { authMod.signOut(auth); $("adminPanel").style.display = "none"; $("loginScreen").style.display = "flex"; };
-      authMod.onAuthStateChanged(auth, u => { if (u) openDashboard(u); });
-
-      window.previewProdFile = inp => { if (inp.files[0]) { $("pPreviewImg").src = URL.createObjectURL(inp.files[0]); $("pPreviewImg").classList.remove("hidden"); } };
-      window.previewWpFile = inp => { if (inp.files[0]) { $("sWallpaperPreview").src = URL.createObjectURL(inp.files[0]); $("sWallpaperPreview").classList.remove("hidden"); } };
-
-      window.renderPoundBoxes = () => {
-        const min = Number($("pMinLb").value), max = Number($("pMaxLb").value), tiers = $("pCreamTiers").checked;
-        $("highCreamBox").classList.toggle("hidden", !tiers);
-        $("normalTitleLbl").textContent = tiers ? "Normal Quality Cream Prices:" : "Item Prices:";
-        let nHtml = "", hHtml = "";
-        if (max > 0 && min > 0 && max >= min) {
-          for (let i = min; i <= max; i++) {
-            nHtml += `<div><label class="text-[10px] font-bold">${i} lb (Rs)</label><input id="nLb-${i}" type="number" class="w-full px-2 py-1 border rounded bg-white text-xs"/></div>`;
-            if (tiers) hHtml += `<div><label class="text-[10px] font-bold">${i} lb (Rs)</label><input id="hLb-${i}" type="number" class="w-full px-2 py-1 border rounded bg-white text-xs"/></div>`;
-          }
-        }
-        $("normalPoundsGrid").innerHTML = nHtml; $("highPoundsGrid").innerHTML = hHtml;
-      };
-      window.autoFillTier = t => {
-        const min = Number($("pMinLb").value), max = Number($("pMaxLb").value), b = Number($(t === 'n' ? "pBasePrice" : "pHighBasePrice").value) || 1600;
-        for (let i = min; i <= max; i++) { const el = $(`${t}Lb-${i}`); if (el) el.value = b * i; }
-      };
-      window.renderPoundBoxes();
-
-      function initListeners() {
-        fsMod.onSnapshot(fsMod.doc(db, "settings", "main"), s => {
-          currentSettings = s.exists() ? { ...DEFAULT_SETTINGS, ...s.data() } : { ...DEFAULT_SETTINGS };
-          $("sPrimary").value = currentSettings.primaryColor; $("sSecondary").value = currentSettings.secondaryColor; $("sBg").value = currentSettings.bgColor;
-          $("sDesignStyle").value = currentSettings.designStyle || "editorial"; $("sGridCols").value = currentSettings.gridCols; $("sMaxRows").value = currentSettings.maxRows;
-          $("sButterflies").checked = currentSettings.showButterflies; $("sBalloons").checked = currentSettings.showBalloons;
-          $("sVideoUrl").value = currentSettings.videoUrl || "./video.mp4"; $("sName").value = currentSettings.storeName; $("sTagline").value = currentSettings.tagline;
-          $("sStory").value = currentSettings.story; $("sAbout").value = currentSettings.about;
-          $("sPayTitle").value = currentSettings.paymentTitle || "Sweet Blossom Official"; $("sPayNum").value = currentSettings.paymentNumber;
-          if (currentSettings.wallpaper) { $("sWallpaperPreview").src = currentSettings.wallpaper; $("sWallpaperPreview").classList.remove("hidden"); }
-        });
-
-        fsMod.onSnapshot(fsMod.collection(db, "products"), snap => {
-          $("adminProductsList").innerHTML = snap.docs.map(d => { const p = { id: d.id, ...d.data() }; return `<div class="flex items-center justify-between p-2 border rounded-xl"><div class="flex items-center gap-2"><img src="${p.image}" class="w-11 h-11 rounded-lg object-cover"/><div><b>${p.name}</b><p class="text-gray-500">${p.category} • Rs.${p.basePrice}</p></div></div><div class="flex gap-1"><button onclick='window.editProd(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="px-2 py-1 bg-blue-50 text-blue-600 rounded">Edit</button><button onclick="window.delDoc('products','${p.id}')" class="px-2 py-1 bg-red-50 text-red-600 rounded">Del</button></div></div>`; }).join("");
-        });
-
-        fsMod.onSnapshot(fsMod.query(fsMod.collection(db, "orders"), fsMod.orderBy("createdAt", "desc")), snap => {
-          $("ordersList").innerHTML = snap.empty ? `<p class="text-gray-400">Abhi koi order nahi aya.</p>` : snap.docs.map(d => { const o = d.data(); return `<div class="p-3 rounded-xl border bg-stone-50 space-y-1"><div class="flex justify-between font-bold text-[#6d4c3d]"><span>${o.customerName} (${o.customerPhone})</span><span>Rs.${o.total}</span></div><p><b>Items:</b> ${(o.items||[]).map(i=>`${i.name} (${i.pound})`).join(", ")}</p><p><b>City:</b> ${o.city} | <b>Date:</b> ${o.eventDate} | <b>Pickup:</b> ${o.pickupType}</p><p><b>Custom:</b> ${o.customization} | <b>${o.payMethod}:</b> ${o.senderNumber} (TID: ${o.transactionId})</p>${o.screenshot?`<img src="${o.screenshot}" class="h-24 rounded border"/>`:""}<div class="flex items-center gap-2 pt-1"><select onchange="window.updateOrderStatus('${d.id}',this.value)" class="px-2 py-1 border rounded bg-white">${["Pending Verification","Payment Verified","Baking","Ready","Completed"].map(st=>`<option ${o.status===st?'selected':''}>${st}</option>`).join("")}</select><button onclick="window.delDoc('orders','${d.id}')" class="text-red-500 ml-auto">Delete</button></div></div>`; }).join("");
-        });
-
-        fsMod.onSnapshot(fsMod.query(fsMod.collection(db, "messages"), fsMod.orderBy("createdAt", "desc")), snap => { $("messagesList").innerHTML = snap.docs.map(d => `<div class="p-2 border rounded-xl flex justify-between"><span><b>${d.data().name} (${d.data().phone}):</b> ${d.data().message}</span><button onclick="window.delDoc('messages','${d.id}')" class="text-red-500">✕</button></div>`).join(""); });
-        fsMod.onSnapshot(fsMod.query(fsMod.collection(db, "reviews"), fsMod.orderBy("createdAt", "desc")), snap => { $("adminReviewsList").innerHTML = snap.docs.map(d => `<div class="p-2 border rounded-xl flex justify-between"><span><b>${d.data().name}</b> (${d.data().rating}★): ${d.data().text}</span><button onclick="window.delDoc('reviews','${d.id}')" class="text-red-500">Del</button></div>`).join(""); });
-
-        $("productForm").addEventListener("submit", async e => {
-          e.preventDefault(); const id = $("editProdId").value, file = $("pFile").files[0]; let img = $("pExistingImg").value;
-          if (file) img = await compressImg(file, 600, 0.72); if (!img) return alert("Gallery se photo upload karein!");
-          const minPounds = Number($("pMinLb").value), maxPounds = Number($("pMaxLb").value), hasCreamTiers = $("pCreamTiers").checked;
-          const basePrice = Number($("pBasePrice").value), highBasePrice = Number($("pHighBasePrice").value) || basePrice, normalPrices = {}, highPrices = {};
-          if (maxPounds > 0 && minPounds > 0) for (let i = minPounds; i <= maxPounds; i++) {
-            normalPrices[i] = Number($(`nLb-${i}`)?.value) || (basePrice * i);
-            if (hasCreamTiers) highPrices[i] = Number($(`hLb-${i}`)?.value) || (highBasePrice * i);
-          }
-          const data = { name: $("pName").value, category: $("pCat").value, details: $("pDetails").value, image: img, minPounds, maxPounds, hasPounds: maxPounds > 0, hasCreamTiers, basePrice, highBasePrice, normalPrices, highPrices };
-          if (id) await fsMod.updateDoc(fsMod.doc(db, "products", id), data); else await fsMod.addDoc(fsMod.collection(db, "products"), data);
-          window.resetProdForm(); alert("Item Saved & Synced!");
-        });
-
-        window.saveSettings = async () => {
-          const wpFile = $("sWallpaperFile").files[0]; let wallpaper = currentSettings.wallpaper || "";
-          if (wpFile) wallpaper = await compressImg(wpFile, 1080, 0.72);
-          await fsMod.setDoc(fsMod.doc(db, "settings", "main"), { ...currentSettings, primaryColor: $("sPrimary").value, secondaryColor: $("sSecondary").value, bgColor: $("sBg").value, designStyle: $("sDesignStyle").value, gridCols: Number($("sGridCols").value), maxRows: Number($("sMaxRows").value), showButterflies: $("sButterflies").checked, showBalloons: $("sBalloons").checked, videoUrl: $("sVideoUrl").value || "./video.mp4", storeName: $("sName").value, tagline: $("sTagline").value, story: $("sStory").value, about: $("sAbout").value, paymentTitle: $("sPayTitle").value, paymentNumber: $("sPayNum").value, wallpaper });
-          alert("Settings Saved & Synced!");
-        };
-        window.updateOrderStatus = (id, status) => fsMod.updateDoc(fsMod.doc(db, "orders", id), { status });
-        window.delDoc = (col, id) => { if (confirm("Delete?")) fsMod.deleteDoc(fsMod.doc(db, col, id)); };
-      }
-
-      window.showTab = t => { document.querySelectorAll(".tab-sec").forEach(s => s.classList.add("hidden")); $(`tab-${t}`).classList.remove("hidden"); document.querySelectorAll(".tab-btn").forEach(b => { const a = b.dataset.tab === t; b.className = `tab-btn px-3 py-2 rounded-xl whitespace-nowrap ${a ? 'bg-[#6d4c3d] text-white' : 'bg-white text-gray-600'}`; }); };
-      window.editProd = p => {
-        $("editProdId").value = p.id; $("pName").value = p.name; $("pCat").value = p.category; $("pDetails").value = p.details || ""; $("pExistingImg").value = p.image; $("pPreviewImg").src = p.image; $("pPreviewImg").classList.remove("hidden");
-        $("pBasePrice").value = p.basePrice; $("pHighBasePrice").value = p.highBasePrice || p.basePrice; $("pMinLb").value = p.minPounds ?? (p.hasPounds ? 1 : 0); $("pMaxLb").value = p.maxPounds ?? (p.hasPounds ? 10 : 0); $("pCreamTiers").checked = !!p.hasCreamTiers;
-        window.renderPoundBoxes();
-        for (let i = Number($("pMinLb").value); i <= Number($("pMaxLb").value); i++) {
-          if ($(`nLb-${i}`)) $(`nLb-${i}`).value = (p.normalPrices && p.normalPrices[i]) || (p.poundPrices && p.poundPrices[i]) || "";
-          if ($(`hLb-${i}`)) $(`hLb-${i}`).value = (p.highPrices && p.highPrices[i]) || "";
-        }
-        scrollTo({ top: 0, behavior: "smooth" });
-      };
-      window.resetProdForm = () => { $("productForm").reset(); $("editProdId").value = ""; $("pExistingImg").value = ""; $("pPreviewImg").classList.add("hidden"); window.renderPoundBoxes(); };
-      window.setPreset = (p, s, b) => { $("sPrimary").value = p; $("sSecondary").value = s; $("sBg").value = b; };
-      window.shareLink = (id, m) => window.open(`https://wa.me/?text=${encodeURIComponent(m + " " + $(id).value)}`, "_blank");
-      function compressImg(f, maxW = 600, q = 0.72) { return new Promise(res => { const r = new FileReader(); r.onload = e => { const i = new Image(); i.onload = () => { const s = Math.min(1, maxW / i.width), c = document.createElement("canvas"); c.width = i.width * s; c.height = i.height * s; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q)); }; i.src = e.target.result; }; r.readAsDataURL(f); }); }
-    } catch (err) {
-      window.showStatus("Firebase Load Error: " + err.message, true);
-    }
-  </script>
-</body>
-</html>
+      const DEFAULT_SETTINGS = {storeName:"Sweet Blossom by Hadee",tagline:"Just for you • Artisan Bakery",story:"Freshly crafted brownies, cookies, tea cakes, cupcakes & celebration cakes baked with pure ingredients.",about:"Sweet Blossom by Hadee is a home-based artisan bakery.",primaryColor:"#6d4c3d",secondaryColor:"#c59b76",bgColor:"#f7ede2",designStyle:"editorial",gridCols:2,maxRows:0,showButterflies:tru
