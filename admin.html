@@ -15,7 +15,7 @@
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-amber-900/15 text-center space-y-4">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#6d4c3d] to-[#c59b76] text-white flex items-center justify-center text-2xl font-bold shadow">SB</div>
-      <h1 class="serif-ed text-3xl font-bold text-[#6d4c3d]">Sweet Blossom Owner <span class="text-xs font-sans bg-amber-100 px-2 py-0.5 rounded-full">v8</span></h1>
+      <h1 class="serif-ed text-3xl font-bold text-[#6d4c3d]">Sweet Blossom Owner <span class="text-xs font-sans bg-amber-100 px-2 py-0.5 rounded-full">v9</span></h1>
       <p class="text-[11px] text-gray-500">Muneeb & Sweet Blossom Owner Access Only</p>
       <div class="space-y-2 text-left">
         <input id="emailInp" type="email" placeholder="Owner Gmail likhein" class="w-full px-3 py-2.5 rounded-xl border text-xs" />
@@ -26,13 +26,13 @@
         </div>
       </div>
       <button onclick="window.handleAuthClick('google')" type="button" class="w-full py-2.5 rounded-xl border bg-white text-gray-700 font-bold text-xs">Sign In with Google</button>
-      <p id="statusMsg" class="text-xs p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200">Loading Firebase v8...</p>
+      <p id="statusMsg" class="text-xs p-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200">Loading Firebase v9...</p>
     </div>
   </div>
 
   <div id="adminPanel" style="display:none" class="hidden max-w-4xl mx-auto p-3 space-y-4">
     <header class="bg-white rounded-2xl p-3.5 shadow-sm border border-amber-900/15 flex flex-wrap items-center justify-between gap-2">
-      <div><h1 class="serif-ed font-bold text-[#6d4c3d] text-xl">Sweet Blossom Owner App <span class="text-[10px] bg-amber-100 px-1.5 py-0.5 rounded">v8</span></h1><p id="userEmailEl" class="text-[11px] text-gray-500"></p></div>
+      <div><h1 class="serif-ed font-bold text-[#6d4c3d] text-xl">Sweet Blossom Owner App <span class="text-[10px] bg-amber-100 px-1.5 py-0.5 rounded">v9</span></h1><p id="userEmailEl" class="text-[11px] text-gray-500"></p></div>
       <div class="flex items-center gap-2">
         <a href="./index.html?from=admin" class="px-3 py-1.5 bg-[#6d4c3d] text-white rounded-xl text-xs font-bold shadow">Customer Website Dekho →</a>
         <button onclick="window.doLogout()" class="px-3 py-1.5 bg-stone-100 rounded-xl text-xs font-semibold">Logout</button>
@@ -55,19 +55,24 @@
 
     <section id="tab-products" class="tab-sec hidden space-y-4">
       <form id="productForm" class="bg-white rounded-2xl p-4 shadow-sm space-y-3 text-xs">
-        <h2 class="font-bold text-[#6d4c3d] text-sm">Add / Edit Item (Cakes, Brownies, Cookies, Tea Cake, Cupcakes)</h2>
+        <h2 class="font-bold text-[#6d4c3d] text-sm">Add / Edit Item (Multiple Photos + Delete Option)</h2>
         <input type="hidden" id="editProdId" />
         <div class="grid sm:grid-cols-2 gap-2">
           <input id="pName" required placeholder="Item Name (e.g. Fudge Brownies)" class="px-3 py-2 rounded-xl border" />
           <input id="pCat" required placeholder="Category (Brownies, Cookies, Tea Cakes, Cupcakes, Cakes)" class="px-3 py-2 rounded-xl border" />
         </div>
         <textarea id="pDetails" rows="2" placeholder="Item details..." class="w-full px-3 py-2 rounded-xl border"></textarea>
-        <div class="bg-stone-50 p-3 rounded-xl flex items-center justify-between gap-3">
-          <div><label for="pFile" class="inline-block px-4 py-2 rounded-xl bg-[#6d4c3d] text-white font-bold cursor-pointer">📷 Upload Photo from Gallery</label><input id="pFile" type="file" accept="image/*" class="hidden" onchange="previewProdFile(this)" /><input type="hidden" id="pExistingImg" /></div>
-          <img id="pPreviewImg" class="w-14 h-14 rounded-xl object-cover hidden border" />
+
+        <!-- Multiple Gallery Photos + Individual Delete -->
+        <div class="bg-stone-50 p-3 rounded-xl space-y-2 border">
+          <div class="flex items-center justify-between gap-2">
+            <label for="pFile" class="inline-block px-4 py-2 rounded-xl bg-[#6d4c3d] text-white font-bold cursor-pointer">📷 Upload Photos from Gallery (1–6)</label>
+            <span id="pPhotoCount" class="text-[11px] font-semibold text-gray-500">0/6 photos</span>
+          </div>
+          <input id="pFile" type="file" accept="image/*" multiple class="hidden" onchange="window.addProdFiles(this)" />
+          <div id="pPhotosPreview" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Clear Unit Buttons (Pound, KG, Both, Piece, Fixed) -->
         <div class="bg-amber-50/70 p-3 rounded-xl space-y-2">
           <label class="font-bold block">Select Unit (Pound / KG / Both / Piece):</label>
           <input type="hidden" id="pUnitType" value="kg" />
@@ -81,13 +86,11 @@
           <label class="flex items-center gap-2 font-bold pt-1"><input id="pFeatured" type="checkbox" checked /> ⭐ Highlight at Top of Menu (Main Item)</label>
         </div>
 
-        <!-- Simple Price Box (Piece / Fixed) -->
         <div id="simplePriceBox" class="hidden bg-stone-50 p-3 rounded-xl flex items-center justify-between gap-2">
           <span class="font-bold text-[#6d4c3d]" id="simpleRateLabel">1 Piece Rate (Rs.):</span>
           <input id="pSimplePrice" type="number" placeholder="e.g. 250" class="w-32 px-3 py-1.5 border rounded-lg bg-white font-bold" />
         </div>
 
-        <!-- KG Pricing Section (Cookies, Brownies, Cakes in KG) -->
         <div id="kgSection" class="bg-amber-50 p-3 rounded-xl space-y-2 border border-amber-200">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-amber-950">⚖️ Kilogram (KG) Rates:</span>
@@ -102,7 +105,6 @@
           <div id="kgGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
         </div>
 
-        <!-- Pounds Pricing Section (Cakes & Tea Cakes) -->
         <div id="poundsSection" class="hidden bg-stone-50 p-3 rounded-xl space-y-2 border">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-[#6d4c3d]">🎂 Pound (lb) Rates:</span>
@@ -123,7 +125,7 @@
           </div>
         </div>
 
-        <div class="flex gap-2"><button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#6d4c3d] text-white font-bold">Save Item</button><button type="button" onclick="resetProdForm()" class="px-4 py-2.5 rounded-xl bg-stone-100 font-semibold">Clear</button></div>
+        <div class="flex gap-2"><button type="submit" id="saveProdBtn" class="flex-1 py-2.5 rounded-xl bg-[#6d4c3d] text-white font-bold">Save Item</button><button type="button" onclick="resetProdForm()" class="px-4 py-2.5 rounded-xl bg-stone-100 font-semibold">Clear</button></div>
       </form>
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2"><h2 class="font-bold text-sm">All Menu Items</h2><div id="adminProductsList" class="space-y-2 text-xs"></div></div>
     </section>
@@ -212,9 +214,9 @@
       const db = fsMod.initializeFirestore(app, { experimentalForceLongPolling: true });
 
       window._fbLoaded = true;
-      window.showStatus("Ready (v8)! Apna Gmail aur Password daal kar Login dabayein.", false);
+      window.showStatus("Ready (v9)! Apna Gmail aur Password daal kar Login dabayein.", false);
 
-      let listenersStarted = false, currentSettings = { ...DEFAULT_SETTINGS };
+      let listenersStarted = false, currentSettings = { ...DEFAULT_SETTINGS }, prodImages = [];
       const $ = id => document.getElementById(id);
 
       function openDashboard(user) {
@@ -245,7 +247,25 @@
       window.doLogout = () => { authMod.signOut(auth); $("adminPanel").style.display = "none"; $("loginScreen").style.display = "flex"; };
       authMod.onAuthStateChanged(auth, u => { if (u) openDashboard(u); });
 
-      window.previewProdFile = inp => { if (inp.files[0]) { $("pPreviewImg").src = URL.createObjectURL(inp.files[0]); $("pPreviewImg").classList.remove("hidden"); } };
+      function renderProdImages() {
+        $("pPhotoCount").textContent = `${prodImages.length}/6 photos`;
+        $("pPhotosPreview").innerHTML = prodImages.map((src, idx) => `
+          <div class="relative w-16 h-16">
+            <img src="${src}" class="w-16 h-16 rounded-xl object-cover border" />
+            <button type="button" onclick="window.removeProdImg(${idx})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold shadow">✕</button>
+          </div>
+        `).join("");
+      }
+      window.addProdFiles = async (inp) => {
+        const files = Array.from(inp.files || []);
+        for (const f of files) {
+          if (prodImages.length >= 6) { alert("Maximum 6 photos per item allowed!"); break; }
+          prodImages.push(await compressImg(f, 540, 0.65));
+        }
+        inp.value = ""; renderProdImages();
+      };
+      window.removeProdImg = (idx) => { prodImages.splice(idx, 1); renderProdImages(); };
+
       window.previewWpFile = inp => { if (inp.files[0]) { $("sWallpaperPreview").src = URL.createObjectURL(inp.files[0]); $("sWallpaperPreview").classList.remove("hidden"); } };
       window.previewBannerFile = inp => { if (inp.files[0]) { $("sBannerPreview").src = URL.createObjectURL(inp.files[0]); $("sBannerPreview").classList.remove("hidden"); } };
 
@@ -303,7 +323,10 @@
         });
 
         fsMod.onSnapshot(fsMod.collection(db, "products"), snap => {
-          $("adminProductsList").innerHTML = snap.docs.map(d => { const p = { id: d.id, ...d.data() }; const ut = p.unitType || (p.maxPounds > 0 ? "pounds" : "standard"); return `<div class="flex items-center justify-between p-2 border rounded-xl"><div class="flex items-center gap-2"><img src="${p.image}" class="w-11 h-11 rounded-lg object-cover"/><div><b>${p.featured ? '⭐ ' : ''}${p.name}</b><p class="text-gray-500">${p.category} • Rs.${p.basePrice} / ${ut}</p></div></div><div class="flex gap-1"><button onclick='window.editProd(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="px-2 py-1 bg-blue-50 text-blue-600 rounded">Edit</button><button onclick="window.delDoc('products','${p.id}')" class="px-2 py-1 bg-red-50 text-red-600 rounded">Del</button></div></div>`; }).join("");
+          $("adminProductsList").innerHTML = snap.docs.map(d => {
+            const p = { id: d.id, ...d.data() }, ut = p.unitType || (p.maxPounds > 0 ? "pounds" : "standard"), cnt = (p.images && p.images.length) || 1;
+            return `<div class="flex items-center justify-between p-2 border rounded-xl"><div class="flex items-center gap-2"><img src="${p.image}" class="w-11 h-11 rounded-lg object-cover"/><div><b>${p.featured ? '⭐ ' : ''}${p.name}</b><p class="text-gray-500">${p.category} • Rs.${p.basePrice}/${ut} • ${cnt} photo(s)</p></div></div><div class="flex gap-1"><button onclick='window.editProd(${JSON.stringify(p).replace(/'/g,"&#39;")})' class="px-2 py-1 bg-blue-50 text-blue-600 rounded">Edit</button><button onclick="window.delDoc('products','${p.id}')" class="px-2 py-1 bg-red-50 text-red-600 rounded">Del</button></div></div>`;
+          }).join("");
         });
 
         fsMod.onSnapshot(fsMod.query(fsMod.collection(db, "orders"), fsMod.orderBy("createdAt", "desc")), snap => {
@@ -314,27 +337,31 @@
         fsMod.onSnapshot(fsMod.query(fsMod.collection(db, "reviews"), fsMod.orderBy("createdAt", "desc")), snap => { $("adminReviewsList").innerHTML = snap.docs.map(d => `<div class="p-2 border rounded-xl flex justify-between"><span><b>${d.data().name}</b> (${d.data().rating}★): ${d.data().text}</span><button onclick="window.delDoc('reviews','${d.id}')" class="text-red-500">Del</button></div>`).join(""); });
 
         $("productForm").addEventListener("submit", async e => {
-          e.preventDefault(); const id = $("editProdId").value, file = $("pFile").files[0]; let img = $("pExistingImg").value;
-          if (file) img = await compressImg(file, 600, 0.72); if (!img) return alert("Gallery se photo upload karein!");
-          const ut = $("pUnitType").value, featured = $("pFeatured").checked;
-          let minPounds = 0, maxPounds = 0, maxKg = 0, hasCreamTiers = false, basePrice = 0, baseKgPrice = 0, highBasePrice = 0, normalPrices = {}, highPrices = {}, kgPrices = {};
-          if (ut === "kg" || ut === "both") {
-            maxKg = Number($("pMaxKg").value); baseKgPrice = Number($("pBaseKgPrice").value) || 2000;
-            KG_STEPS.filter(k => k <= maxKg).forEach(k => { kgPrices[String(k)] = Number($(`kg-${k}`)?.value) || Math.round(baseKgPrice * k); });
-            basePrice = baseKgPrice;
-          }
-          if (ut === "pounds" || ut === "both") {
-            minPounds = Number($("pMinLb").value); maxPounds = Number($("pMaxLb").value); hasCreamTiers = $("pCreamTiers").checked;
-            basePrice = Number($("pBasePrice").value) || 1500; highBasePrice = Number($("pHighBasePrice").value) || basePrice;
-            for (let i = minPounds; i <= maxPounds; i++) {
-              normalPrices[i] = Number($(`nLb-${i}`)?.value) || (basePrice * i);
-              if (hasCreamTiers) highPrices[i] = Number($(`hLb-${i}`)?.value) || (highBasePrice * i);
+          e.preventDefault();
+          if (!prodImages.length) return alert("Kam se kam 1 photo gallery se upload karein!");
+          $("saveProdBtn").disabled = true; $("saveProdBtn").textContent = "Saving...";
+          try {
+            const id = $("editProdId").value, ut = $("pUnitType").value, featured = $("pFeatured").checked;
+            let minPounds = 0, maxPounds = 0, maxKg = 0, hasCreamTiers = false, basePrice = 0, baseKgPrice = 0, highBasePrice = 0, normalPrices = {}, highPrices = {}, kgPrices = {};
+            if (ut === "kg" || ut === "both") {
+              maxKg = Number($("pMaxKg").value); baseKgPrice = Number($("pBaseKgPrice").value) || 2000;
+              KG_STEPS.filter(k => k <= maxKg).forEach(k => { kgPrices[String(k)] = Number($(`kg-${k}`)?.value) || Math.round(baseKgPrice * k); });
+              basePrice = baseKgPrice;
             }
-          }
-          if (ut === "piece" || ut === "standard") basePrice = Number($("pSimplePrice").value) || 250;
-          const data = { name: $("pName").value, category: $("pCat").value, details: $("pDetails").value, image: img, unitType: ut, featured, minPounds, maxPounds, maxKg, hasPounds: ut === "pounds" || ut === "both", hasCreamTiers, basePrice, baseKgPrice, highBasePrice, normalPrices, highPrices, kgPrices };
-          if (id) await fsMod.updateDoc(fsMod.doc(db, "products", id), data); else await fsMod.addDoc(fsMod.collection(db, "products"), data);
-          window.resetProdForm(); alert("Item Saved & Synced!");
+            if (ut === "pounds" || ut === "both") {
+              minPounds = Number($("pMinLb").value); maxPounds = Number($("pMaxLb").value); hasCreamTiers = $("pCreamTiers").checked;
+              basePrice = Number($("pBasePrice").value) || 1500; highBasePrice = Number($("pHighBasePrice").value) || basePrice;
+              for (let i = minPounds; i <= maxPounds; i++) {
+                normalPrices[i] = Number($(`nLb-${i}`)?.value) || (basePrice * i);
+                if (hasCreamTiers) highPrices[i] = Number($(`hLb-${i}`)?.value) || (highBasePrice * i);
+              }
+            }
+            if (ut === "piece" || ut === "standard") basePrice = Number($("pSimplePrice").value) || 250;
+            const data = { name: $("pName").value, category: $("pCat").value, details: $("pDetails").value, image: prodImages[0], images: prodImages, unitType: ut, featured, minPounds, maxPounds, maxKg, hasPounds: ut === "pounds" || ut === "both", hasCreamTiers, basePrice, baseKgPrice, highBasePrice, normalPrices, highPrices, kgPrices };
+            if (id) await fsMod.updateDoc(fsMod.doc(db, "products", id), data); else await fsMod.addDoc(fsMod.collection(db, "products"), data);
+            window.resetProdForm(); alert("Item Saved & Synced!");
+          } catch (err) { alert("Error: " + err.message); }
+          $("saveProdBtn").disabled = false; $("saveProdBtn").textContent = "Save Item";
         });
 
         window.saveSettings = async () => {
@@ -351,7 +378,8 @@
 
       window.showTab = t => { document.querySelectorAll(".tab-sec").forEach(s => s.classList.add("hidden")); $(`tab-${t}`).classList.remove("hidden"); document.querySelectorAll(".tab-btn").forEach(b => { const a = b.dataset.tab === t; b.className = `tab-btn px-3 py-2 rounded-xl whitespace-nowrap ${a ? 'bg-[#6d4c3d] text-white' : 'bg-white text-gray-600'}`; }); };
       window.editProd = p => {
-        $("editProdId").value = p.id; $("pName").value = p.name; $("pCat").value = p.category; $("pDetails").value = p.details || ""; $("pExistingImg").value = p.image; $("pPreviewImg").src = p.image; $("pPreviewImg").classList.remove("hidden");
+        $("editProdId").value = p.id; $("pName").value = p.name; $("pCat").value = p.category; $("pDetails").value = p.details || "";
+        prodImages = (p.images && p.images.length) ? [...p.images] : (p.image ? [p.image] : []); renderProdImages();
         const ut = p.unitType || (p.maxPounds > 0 ? "pounds" : "standard"); $("pFeatured").checked = p.featured !== false;
         $("pBasePrice").value = p.basePrice || ""; $("pBaseKgPrice").value = p.baseKgPrice || p.basePrice || ""; $("pSimplePrice").value = p.basePrice || ""; $("pHighBasePrice").value = p.highBasePrice || p.basePrice || "";
         $("pMaxKg").value = p.maxKg || 3; $("pMinLb").value = p.minPounds || 1; $("pMaxLb").value = p.maxPounds || 3; $("pCreamTiers").checked = !!p.hasCreamTiers;
@@ -363,10 +391,10 @@
         }
         scrollTo({ top: 0, behavior: "smooth" });
       };
-      window.resetProdForm = () => { $("productForm").reset(); $("editProdId").value = ""; $("pExistingImg").value = ""; $("pPreviewImg").classList.add("hidden"); window.setUnitType("kg"); };
+      window.resetProdForm = () => { $("productForm").reset(); $("editProdId").value = ""; prodImages = []; renderProdImages(); window.setUnitType("kg"); };
       window.setPreset = (p, s, b) => { $("sPrimary").value = p; $("sSecondary").value = s; $("sBg").value = b; };
       window.shareLink = (id, m) => window.open(`https://wa.me/?text=${encodeURIComponent(m + " " + $(id).value)}`, "_blank");
-      function compressImg(f, maxW = 600, q = 0.7) { return new Promise(res => { const r = new FileReader(); r.onload = e => { const i = new Image(); i.onload = () => { const s = Math.min(1, maxW / i.width), c = document.createElement("canvas"); c.width = i.width * s; c.height = i.height * s; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q)); }; i.src = e.target.result; }; r.readAsDataURL(f); }); }
+      function compressImg(f, maxW = 540, q = 0.65) { return new Promise(res => { const r = new FileReader(); r.onload = e => { const i = new Image(); i.onload = () => { const s = Math.min(1, maxW / i.width), c = document.createElement("canvas"); c.width = i.width * s; c.height = i.height * s; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q)); }; i.src = e.target.result; }; r.readAsDataURL(f); }); }
     } catch (err) {
       window.showStatus("Firebase Load Error: " + err.message, true);
     }
