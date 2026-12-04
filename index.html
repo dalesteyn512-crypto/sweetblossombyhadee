@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sweet Blossom by Hadee | Artisan Bakery</title>
   <meta name="theme-color" content="#6d4c3d" />
-  <meta property="og:title" content="Sweet Blossom by Hadee | Artisan Bakery" />
-  <meta property="og:description" content="Freshly baked customized cakes, cupcakes & cookies. Order online!" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -19,14 +17,15 @@
     .style-glass .luxe-card{background:rgba(255,255,255,.82);backdrop-filter:blur(14px)}
     .style-minimal .luxe-card{box-shadow:none;border:1px solid rgba(109,76,61,.18)}
     .btn-main{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;box-shadow:0 8px 18px -6px rgba(109,76,61,.45)}
+    .video-frame{background:linear-gradient(145deg,#fffaf5,#ecd8c5);border:3px solid rgba(197,155,118,.5);box-shadow:0 20px 40px -15px rgba(109,76,61,.3)}
     #ambient-bg{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
     .petal-soft{position:absolute;top:-30px;opacity:.42;animation:softFall linear infinite}
     @keyframes softFall{0%{transform:translateY(-30px) rotate(0);opacity:0}15%{opacity:.45}100%{transform:translateY(106vh) rotate(260deg) translateX(26px);opacity:0}}
     #pop-layer{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
-    .floater-min{position:absolute;bottom:-90px;pointer-events:auto;cursor:pointer;animation:floatSoft linear forwards;filter:drop-shadow(0 8px 14px rgba(109,76,61,.2))}
-    @keyframes floatSoft{0%{transform:translateY(0);opacity:0}12%{opacity:.9}88%{opacity:.9}100%{transform:translateY(-115vh) translateX(14px);opacity:0}}
-    .pop-pill{position:fixed;z-index:60;cursor:pointer;padding:7px 16px;border-radius:999px;background:var(--primary);color:#fff;font-weight:700;font-size:11px;animation:popUp 1.9s ease-out forwards}
-    @keyframes popUp{0%{transform:scale(.5);opacity:1}25%{transform:scale(1.08) translateY(-10px);opacity:1}100%{transform:scale(.95) translateY(-46px);opacity:0}}
+    .floater-min{position:absolute;bottom:-95px;pointer-events:auto;cursor:pointer;user-select:none;animation:floatSoft linear forwards;filter:drop-shadow(0 10px 16px rgba(109,76,61,.24))}
+    @keyframes floatSoft{0%{transform:translateY(0) rotate(-3deg);opacity:0}12%{opacity:.95}88%{opacity:.95}100%{transform:translateY(-116vh) translateX(16px) rotate(3deg);opacity:0}}
+    .pop-pill{position:fixed;z-index:60;cursor:pointer;padding:7px 16px;border-radius:999px;background:var(--primary);color:#fff;font-weight:700;font-size:11px;border:1.5px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.22);animation:popUp 1.9s ease-out forwards}
+    @keyframes popUp{0%{transform:scale(.5);opacity:1}25%{transform:scale(1.1) translateY(-10px);opacity:1}100%{transform:scale(.95) translateY(-48px);opacity:0}}
     .content-layer{position:relative;z-index:10}
   </style>
 </head>
@@ -49,46 +48,57 @@
     </div>
   </header>
 
-  <main class="content-layer max-w-5xl mx-auto px-3.5 pt-5 space-y-8">
-    <!-- Hero + Muted Baking Video -->
-    <section class="luxe-card rounded-3xl p-3 sm:p-4 grid sm:grid-cols-2 gap-4 items-center overflow-hidden">
-      <div class="rounded-2xl overflow-hidden bg-stone-100 max-h-[380px]">
-        <video id="heroVideo" src="./video.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" class="w-full h-full max-h-[380px] object-cover block"></video>
-        <div id="videoFallback" class="hidden"><img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=800&q=85" class="w-full h-[290px] object-cover" alt="Bakery" /></div>
+  <main class="content-layer max-w-5xl mx-auto px-3.5 pt-4 space-y-8">
+    <section class="luxe-card rounded-3xl overflow-hidden relative shadow-lg">
+      <img id="topBannerImg" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=1200&q=85" class="w-full h-44 sm:h-64 object-cover" alt="Cookies & Brownies Banner" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-4 sm:p-6 text-white">
+        <span class="text-[10px] uppercase tracking-widest font-bold bg-white/20 backdrop-blur px-2.5 py-0.5 rounded-full w-fit mb-1">Fresh Daily • Brownies, Cookies & Tea Cakes</span>
+        <h2 class="serif-ed text-2xl sm:text-4xl font-bold">Baked Fresh With Pure Ingredients</h2>
       </div>
-      <div class="space-y-3 p-2 text-center sm:text-left">
-        <span class="inline-block px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-bold bg-amber-900/10" style="color:var(--primary)">Handcrafted Bakery</span>
+    </section>
+
+    <section class="luxe-card rounded-3xl p-4 sm:p-6 grid sm:grid-cols-2 gap-6 items-center overflow-hidden">
+      <div class="flex justify-center">
+        <div class="video-frame rounded-[2rem] p-2 w-full max-w-[270px]">
+          <div class="rounded-[1.6rem] overflow-hidden aspect-[3/4] bg-[#fdf2f4] relative">
+            <video id="heroVideo" src="./video.mp4" autoplay loop muted playsinline webkit-playsinline preload="auto" disableRemotePlayback class="w-full h-full object-cover object-top block"></video>
+            <div id="videoFallback" class="hidden w-full h-full"><img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=800&q=85" class="w-full h-full object-cover" alt="Bakery" /></div>
+            <span class="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full text-[9px] font-semibold bg-white/85 shadow pointer-events-none" style="color:var(--primary)">Tap floating cakes & balloons!</span>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-3 p-1 text-center sm:text-left">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-bold bg-amber-900/10" style="color:var(--primary)">Our Sweet Story</span>
         <h2 class="serif-ed text-3xl sm:text-4xl font-bold leading-tight">Your Dream Cake Awaits!</h2>
         <p id="storyEl" class="text-xs sm:text-sm opacity-80 leading-relaxed"></p>
-        <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
-          <a href="#catalogue" class="btn-main px-6 py-2.5 rounded-full text-xs font-bold">Explore Menu</a>
-          <button onclick="shareWebsite()" class="px-5 py-2.5 rounded-full text-xs font-bold bg-white border border-amber-900/20" style="color:var(--primary)">Share Store</button>
+        <div class="flex flex-wrap gap-2 justify-center sm:justify-start pt-1">
+          <a href="#catalogue" class="btn-main px-6 py-2.5 rounded-full text-xs font-bold">Order Brownies, Cookies & Cakes</a>
+          <button onclick="shareWebsite()" class="px-5 py-2.5 rounded-full text-xs font-bold bg-white border" style="color:var(--primary)">Share Store</button>
         </div>
       </div>
     </section>
 
-    <!-- Categories -->
     <section>
       <div class="flex items-center justify-between mb-3">
-        <h2 class="serif-ed text-2xl font-bold">Cake Categories</h2>
+        <h2 class="serif-ed text-2xl font-bold">Explore Categories</h2>
         <button onclick="window.setCategory('All')" class="text-xs font-semibold px-3 py-1 rounded-full bg-white border">See all</button>
       </div>
       <div id="categoryCards" class="flex gap-3 overflow-x-auto pb-2"></div>
     </section>
 
-    <!-- Products -->
     <section id="catalogue">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="serif-ed text-2xl font-bold">Recommended For You</h2>
+        <div>
+          <h2 class="serif-ed text-2xl font-bold">Signature Menu</h2>
+          <p class="text-[11px] opacity-70">Brownies & Cookies (kg) • Cupcakes (piece) • Cakes (pound / kg)</p>
+        </div>
         <div id="categoryTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
       <div id="productsGrid" class="grid gap-3.5 sm:gap-5"></div>
     </section>
 
-    <!-- Shareable Store Link Card -->
     <section class="luxe-card rounded-3xl p-5 text-center space-y-3">
       <h2 class="serif-ed text-2xl font-bold" style="color:var(--primary)">Share Sweet Blossom Store</h2>
-      <p class="text-xs opacity-75">Is link ko copy karein ya WhatsApp par share karein—click karte hi website open hogi:</p>
       <div class="max-w-md mx-auto flex items-center gap-2 bg-stone-50 p-2 rounded-2xl border">
         <input id="shareUrlBox" readonly class="flex-1 bg-transparent text-xs px-2 outline-none font-medium" />
         <button onclick="copyStoreLink()" class="px-3 py-1.5 rounded-xl bg-white border text-xs font-bold shadow-sm">Copy Link</button>
@@ -99,7 +109,6 @@
       </div>
     </section>
 
-    <!-- Connect & Message -->
     <section class="luxe-card rounded-3xl p-5 sm:p-6">
       <h2 class="serif-ed text-2xl font-bold text-center mb-4">Connect With Us</h2>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
@@ -110,36 +119,25 @@
       </div>
       <form id="contactForm" class="mt-6 pt-5 border-t border-amber-900/10 space-y-2.5 max-w-xl mx-auto">
         <h3 class="serif-ed text-lg font-bold text-center">Send Us a Message</h3>
-        <div class="grid sm:grid-cols-2 gap-2">
-          <input id="msgName" required placeholder="Your Name" class="px-3 py-2 rounded-xl border text-sm bg-white" />
-          <input id="msgPhone" required placeholder="Your Phone / WhatsApp" class="px-3 py-2 rounded-xl border text-sm bg-white" />
-        </div>
+        <div class="grid sm:grid-cols-2 gap-2"><input id="msgName" required placeholder="Your Name" class="px-3 py-2 rounded-xl border text-sm bg-white" /><input id="msgPhone" required placeholder="Your Phone / WhatsApp" class="px-3 py-2 rounded-xl border text-sm bg-white" /></div>
         <textarea id="msgBody" required rows="2" placeholder="Write your question or custom request..." class="w-full px-3 py-2 rounded-xl border text-sm bg-white"></textarea>
         <button type="submit" class="btn-main w-full py-2.5 rounded-xl font-semibold text-sm">Send Message</button>
       </form>
     </section>
 
-    <!-- Wallpaper -->
-    <section id="wallpaperSection" class="luxe-card p-2 rounded-3xl">
-      <img id="wallpaperImg" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=85" class="w-full max-h-[340px] object-cover rounded-2xl" alt="Store Wallpaper" />
-    </section>
+    <section id="wallpaperSection" class="luxe-card p-2 rounded-3xl"><img id="wallpaperImg" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=85" class="w-full max-h-[340px] object-cover rounded-2xl" alt="Store Wallpaper" /></section>
 
-    <!-- Reviews -->
     <section class="luxe-card rounded-3xl p-5 sm:p-6 space-y-4">
       <h2 class="serif-ed text-2xl font-bold text-center">Client Reviews</h2>
       <div id="reviewsList" class="grid sm:grid-cols-2 gap-3"></div>
       <form id="reviewForm" class="pt-4 border-t border-amber-900/10 max-w-lg mx-auto space-y-2">
         <p class="text-xs font-bold text-center uppercase opacity-70">Leave a Review</p>
-        <div class="flex gap-2">
-          <input id="revName" required placeholder="Your Name" class="flex-1 px-3 py-2 rounded-xl border text-sm bg-white" />
-          <select id="revRating" class="px-3 py-2 rounded-xl border text-sm bg-white"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select>
-        </div>
+        <div class="flex gap-2"><input id="revName" required placeholder="Your Name" class="flex-1 px-3 py-2 rounded-xl border text-sm bg-white" /><select id="revRating" class="px-3 py-2 rounded-xl border text-sm bg-white"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select></div>
         <textarea id="revText" required rows="2" placeholder="How was your cake?" class="w-full px-3 py-2 rounded-xl border text-sm bg-white"></textarea>
         <button type="submit" class="btn-main w-full py-2.5 rounded-xl font-semibold text-sm">Submit Review</button>
       </form>
     </section>
 
-    <!-- About -->
     <footer class="luxe-card rounded-3xl p-6 text-center">
       <h2 class="serif-ed text-xl font-bold mb-2" style="color:var(--primary)">About Sweet Blossom by Hadee</h2>
       <p id="aboutEl" class="text-xs sm:text-sm opacity-80 max-w-2xl mx-auto leading-relaxed"></p>
@@ -154,7 +152,6 @@
     <span>WhatsApp</span>
   </a>
 
-  <!-- Checkout Modal -->
   <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 shadow-2xl space-y-4">
       <div class="flex justify-between items-center border-b pb-2"><h3 class="serif-ed font-bold text-2xl" style="color:var(--primary)">Your Order</h3><button onclick="closeCart()" class="text-gray-400 text-xl font-bold">✕</button></div>
@@ -214,10 +211,11 @@
 
     const DEFAULT_SETTINGS = {
       storeName:"Sweet Blossom by Hadee", tagline:"Just for you • Artisan Bakery",
-      story:"Freshly crafted homemade cakes, cupcakes & cookies baked with pure ingredients for your special celebrations.",
-      about:"Sweet Blossom by Hadee is a home-based artisan bakery specializing in customized celebration cakes, delicate cream finishes, and gourmet treats.",
+      story:"Freshly crafted brownies, cookies, tea cakes, cupcakes & celebration cakes baked with pure ingredients.",
+      about:"Sweet Blossom by Hadee is a home-based artisan bakery specializing in gourmet brownies, cookies, tea cakes, and customized celebration cakes.",
       primaryColor:"#6d4c3d", secondaryColor:"#c59b76", bgColor:"#f7ede2", cardColor:"#ffffff", designStyle:"editorial",
       gridCols:2, maxRows:0, showButterflies:true, showBalloons:true, videoUrl:"./video.mp4",
+      topBanner:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=1200&q=85",
       wallpaper:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1200&q=85",
       whatsapp:"923199666205", whatsappDisplay:"03199666205", email:"sweet.blossom.hadee2007@gmail.com",
       tiktok:"https://vt.tiktok.com/ZSsHQ7KHQ/", instagram:"https://www.instagram.com/sweetblossombyhadee/",
@@ -225,19 +223,24 @@
     };
 
     const DEFAULT_PRODUCTS = [
-      {id:"c1",name:"Classic Vanilla Velvet Cake",category:"Cakes",details:"Soft sponge with signature cream finish.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=650&q=85",minPounds:1,maxPounds:5,hasCreamTiers:true,basePrice:1600,highBasePrice:2200,normalPrices:{1:1600,2:3000,3:4400,4:5800,5:7200},highPrices:{1:2200,2:4200,3:6200,4:8000,5:9800}},
-      {id:"c2",name:"Dark Forest Chocolate Cake",category:"Cakes",details:"Rich chocolate sponge layered with ganache.",image:"https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=650&q=85",minPounds:1,maxPounds:5,hasCreamTiers:true,basePrice:1800,highBasePrice:2500,normalPrices:{1:1800,2:3500,3:5100,4:6700,5:8200},highPrices:{1:2500,2:4800,3:7000,4:9200,5:11200}},
-      {id:"u1",name:"Artisan Cupcakes (Box of 6)",category:"Cupcakes",details:"Moist gourmet cupcakes with swirl frosting.",image:"https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=650&q=85",minPounds:0,maxPounds:0,hasCreamTiers:false,basePrice:1400},
-      {id:"k1",name:"Choco-Chunk Cookies (Box of 8)",category:"Cookies",details:"Warm golden cookies with melted chocolate.",image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=650&q=85",minPounds:0,maxPounds:0,hasCreamTiers:false,basePrice:1100}
+      {id:"br1",name:"Fudge Walnut Brownies",category:"Brownies",details:"Rich Belgian dark chocolate brownies with fudgy center.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=650&q=85",unitType:"kg",maxKg:3,featured:true,basePrice:2400,baseKgPrice:2400},
+      {id:"ck1",name:"Gourmet Choco-Chunk Cookies",category:"Cookies",details:"Crispy edge, soft center cookies loaded with chocolate chunks.",image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=650&q=85",unitType:"kg",maxKg:3,featured:true,basePrice:2200,baseKgPrice:2200},
+      {id:"tc1",name:"Classic Butter Tea Cake",category:"Tea Cakes",details:"Soft, golden homemade tea cake perfect for evening tea.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=650&q=85",unitType:"pounds",minPounds:1,maxPounds:3,hasCreamTiers:false,featured:true,basePrice:1200,normalPrices:{1:1200,2:2300,3:3400}},
+      {id:"cp1",name:"Blossom Swirl Cupcakes",category:"Cupcakes",details:"Moist gourmet cupcakes topped with creamy swirls.",image:"https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=650&q=85",unitType:"piece",featured:true,basePrice:250},
+      {id:"c1",name:"Velvet Celebration Cake",category:"Cakes",details:"Available in Pounds & KG with Normal or High Quality cream.",image:"https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=650&q=85",unitType:"both",minPounds:1,maxPounds:5,maxKg:3,hasCreamTiers:true,featured:false,basePrice:1800,baseKgPrice:3600,highBasePrice:2500,normalPrices:{1:1800,2:3500,3:5100,4:6700,5:8200},highPrices:{1:2500,2:4800,3:7000,4:9200,5:11200}}
     ];
 
+    const KG_STEPS = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10];
     const db = initializeFirestore(initializeApp(FIREBASE_CONFIG), { experimentalForceLongPolling: true });
-    let settings={...DEFAULT_SETTINGS}, products=[...DEFAULT_PRODUCTS], cart=[], selectedCategory="All", selectedCream={};
+    let settings={...DEFAULT_SETTINGS}, products=[...DEFAULT_PRODUCTS], cart=[], selectedCategory="All", selectedCream={}, selectedUnit={};
 
-    const heroVid=document.getElementById("heroVideo"); let triedUpper=false;
-    function playLoop(){heroVid.muted=true;heroVid.loop=true;heroVid.playsInline=true;heroVid.play().catch(()=>{})}
-    heroVid.addEventListener("canplay",playLoop); document.addEventListener("touchstart",playLoop,{once:true});
-    heroVid.addEventListener("error",()=>{if(!triedUpper&&heroVid.src.endsWith("video.mp4")){triedUpper=true;heroVid.src="./video.MP4";heroVid.load()}else{heroVid.classList.add("hidden");document.getElementById("videoFallback").classList.remove("hidden")}});
+    const heroVid=document.getElementById("heroVideo"), tryList=["./video.mp4","./video.MP4","./Video.mp4"];
+    let tryIdx=0, autoVideoFound="";
+    function playLoop(){heroVid.muted=true;heroVid.volume=0;heroVid.loop=true;heroVid.playsInline=true;heroVid.play().catch(()=>{})}
+    heroVid.addEventListener("canplay",playLoop); heroVid.addEventListener("ended",()=>{heroVid.currentTime=0;playLoop()});
+    document.addEventListener("touchstart",playLoop,{once:true}); document.addEventListener("visibilitychange",()=>{if(!document.hidden)playLoop()});
+    async function findAnyRepoVideo(){try{const r=await fetch("https://api.github.com/repos/dalesteyn512-crypto/sweetblossombyhadee/contents");if(!r.ok)return null;const fs=await r.json(),v=fs.find(f=>/\.(mp4|mov|webm|m4v)$/i.test(f.name));return v?("./"+encodeURIComponent(v.name)):null}catch{return null}}
+    heroVid.addEventListener("error",async()=>{tryIdx++;if(tryIdx<tryList.length){heroVid.src=tryList[tryIdx];heroVid.load()}else if(!autoVideoFound){autoVideoFound="1";const f=await findAnyRepoVideo();if(f){heroVid.src=f;heroVid.load();playLoop()}else{heroVid.classList.add("hidden");document.getElementById("videoFallback").classList.remove("hidden")}}else{heroVid.classList.add("hidden");document.getElementById("videoFallback").classList.remove("hidden")}});
 
     function compressImg(f,maxW=650,q=0.65){return new Promise(res=>{if(!f)return res("");const r=new FileReader();r.onload=e=>{const i=new Image();i.onload=()=>{const s=Math.min(1,maxW/i.width),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",q))};i.src=e.target.result};r.readAsDataURL(f)})}
     function sanitize(txt){return (txt||"").replace(/hadia\s*parveen/gi,"Sweet Blossom Official").replace(/babar/gi,"Admin")}
@@ -254,7 +257,8 @@
       document.getElementById("taglineEl").textContent=settings.tagline;
       document.getElementById("storyEl").textContent=settings.story;
       document.getElementById("aboutEl").textContent=settings.about;
-      if(settings.videoUrl&&!heroVid.getAttribute("src").includes(settings.videoUrl)){heroVid.classList.remove("hidden");document.getElementById("videoFallback").classList.add("hidden");heroVid.src=settings.videoUrl.startsWith("http")||settings.videoUrl.startsWith("./")?settings.videoUrl:"./"+settings.videoUrl;playLoop()}
+      if(settings.topBanner) document.getElementById("topBannerImg").src=settings.topBanner;
+      if(settings.videoUrl&&settings.videoUrl!=="./video.mp4"&&settings.videoUrl!=="video.mp4"){const vSrc=settings.videoUrl.startsWith("http")||settings.videoUrl.startsWith("./")?settings.videoUrl:"./"+encodeURIComponent(settings.videoUrl);if(heroVid.getAttribute("src")!==vSrc){heroVid.classList.remove("hidden");document.getElementById("videoFallback").classList.add("hidden");heroVid.src=vSrc;heroVid.load();playLoop()}}
       const wa=`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent("Assalam-o-Alaikum! Inquiry for Sweet Blossom by Hadee.")}`;
       document.getElementById("stickyWaBtn").href=wa; document.getElementById("waLinkEl").href=wa;
       document.getElementById("waTextEl").textContent=settings.whatsappDisplay;
@@ -267,32 +271,81 @@
       setupAmbient(); renderProducts();
     }
 
-    function getPoundRange(p){if(p.maxPounds>0)return{min:Math.max(1,Number(p.minPounds)||1),max:Math.min(10,Number(p.maxPounds))};if(p.hasPounds)return{min:1,max:10};return{min:0,max:0}}
-    function getItemPrice(p,cream,lb){
-      if(p.hasCreamTiers){const map=cream==="High"?(p.highPrices||{}):(p.normalPrices||p.poundPrices||{}),base=cream==="High"?(p.highBasePrice||p.basePrice):p.basePrice;return lb>0?(Number(map[lb])||Number(base)*lb):Number(base)}
-      const map=p.normalPrices||p.poundPrices||{};return lb>0?(Number(map[lb])||Number(p.basePrice)*lb):Number(p.basePrice);
+    function getUnitType(p){if(p.unitType)return p.unitType;if(p.maxPounds>0||p.hasPounds)return "pounds";return "standard"}
+    function getActiveUnit(p){const ut=getUnitType(p);return ut==="both"?(selectedUnit[p.id]||"pounds"):ut}
+    function getPoundRange(p){if(p.maxPounds>0)return{min:Math.max(1,Number(p.minPounds)||1),max:Math.min(10,Number(p.maxPounds))};return{min:1,max:10}}
+    function getProdPrice(p,unit,cream,qty){
+      if(unit==="kg"){const kp=p.kgPrices||{},b=p.baseKgPrice||p.basePrice;return Number(kp[String(qty)])||Math.round(Number(b)*Number(qty||1))}
+      if(unit==="piece") return Math.round(Number(p.basePrice)*Number(qty||1));
+      if(unit==="pounds"){
+        if(p.hasCreamTiers){const m=cream==="High"?(p.highPrices||{}):(p.normalPrices||p.poundPrices||{}),b=cream==="High"?(p.highBasePrice||p.basePrice):p.basePrice;return qty>0?(Number(m[qty])||Number(b)*qty):Number(b)}
+        const m=p.normalPrices||p.poundPrices||{};return qty>0?(Number(m[qty])||Number(p.basePrice)*qty):Number(p.basePrice);
+      }
+      return Number(p.basePrice);
     }
+    function isMainHighlight(p){return p.featured||/brownie|cookie|tea\s*cake|cup\s*cake/i.test((p.category||"")+" "+(p.name||""))}
 
     function renderProducts(){
-      const cats=["All",...new Set(products.map(p=>p.category||"Cakes"))];
-      document.getElementById("categoryCards").innerHTML=cats.filter(c=>c!=="All").map(c=>{const sp=products.find(p=>p.category===c);return `<div onclick="window.setCategory('${c}')" class="luxe-card min-w-[120px] rounded-2xl p-2 cursor-pointer text-center"><img src="${sp?sp.image:''}" class="w-full h-20 object-cover rounded-xl mb-1.5"/><p class="font-bold text-xs">${c}</p></div>`}).join("");
+      const sorted=[...products].sort((a,b)=>(isMainHighlight(b)?1:0)-(isMainHighlight(a)?1:0));
+      const cats=["All",...new Set(sorted.map(p=>p.category||"Cakes"))];
+      document.getElementById("categoryCards").innerHTML=cats.filter(c=>c!=="All").map(c=>{const sp=sorted.find(p=>p.category===c);return `<div onclick="window.setCategory('${c}')" class="luxe-card min-w-[115px] rounded-2xl p-2 cursor-pointer text-center"><img src="${sp?sp.image:''}" class="w-full h-20 object-cover rounded-xl mb-1.5"/><p class="font-bold text-xs">${c}</p></div>`}).join("");
       document.getElementById("categoryTabs").innerHTML=cats.map(c=>`<button onclick="window.setCategory('${c}')" class="px-3 py-1 rounded-full text-xs font-semibold ${selectedCategory===c?'btn-main':'bg-white border'}">${c}</button>`).join("");
-      let list=selectedCategory==="All"?products:products.filter(p=>p.category===selectedCategory);
+      let list=selectedCategory==="All"?sorted:sorted.filter(p=>p.category===selectedCategory);
       const cols=Math.min(4,Math.max(1,Number(settings.gridCols)||2));
       if(Number(settings.maxRows)>0)list=list.slice(0,cols*Number(settings.maxRows));
       const grid=document.getElementById("productsGrid"); grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
       const compact=cols>=3;
+
       grid.innerHTML=list.map(p=>{
-        const r=getPoundRange(p), cr=selectedCream[p.id]||"Normal", fp=getItemPrice(p,cr,r.min);
-        let opts=""; if(r.max>0)for(let lb=r.min;lb<=r.max;lb++)opts+=`<option value="${lb}">${lb} Pound${lb>1?'s':''} — Rs. ${getItemPrice(p,cr,lb)}</option>`;
-        return `<div class="luxe-card rounded-3xl overflow-hidden flex flex-col justify-between"><div><img src="${p.image}" class="w-full ${compact?'h-28 sm:h-40':'h-44 sm:h-52'} object-cover"/><div class="${compact?'p-2':'p-3.5'} space-y-1.5"><span class="text-[9px] uppercase font-bold opacity-60">${p.category}</span><h3 class="serif-ed font-bold ${compact?'text-sm':'text-lg'} leading-tight">${p.name}</h3><p class="text-[11px] opacity-70 line-clamp-2">${p.details||""}</p>${p.hasCreamTiers?`<div class="grid grid-cols-2 gap-1 pt-1"><button type="button" onclick="window.setCream('${p.id}','Normal')" class="py-1 rounded-lg text-[10px] font-bold border ${cr==='Normal'?'btn-main border-transparent':'bg-stone-50'}">Normal Cream</button><button type="button" onclick="window.setCream('${p.id}','High')" class="py-1 rounded-lg text-[10px] font-bold border ${cr==='High'?'btn-main border-transparent':'bg-stone-50'}">High Quality</button></div>`:""}${r.max>0?`<select id="lb-${p.id}" onchange="window.updateCardPrice('${p.id}')" class="w-full mt-1 px-2 py-1 rounded-xl border text-[11px] bg-stone-50">${opts}</select>`:""}</div></div><div class="${compact?'p-2 pt-0':'p-3.5 pt-0'} space-y-2"><div class="font-bold ${compact?'text-xs':'text-sm'}" style="color:var(--primary)" id="price-${p.id}">Rs. ${fp}</div><button onclick="window.addToCart('${p.id}')" class="btn-main w-full py-2 rounded-xl font-semibold text-xs">Order Now</button></div></div>`;
+        const rawUt=getUnitType(p), activeUt=getActiveUnit(p), cr=selectedCream[p.id]||"Normal", hi=isMainHighlight(p);
+        let selectorHtml="", firstPrice=Number(p.basePrice), rateSub="";
+        if(rawUt==="both"){
+          selectorHtml+=`<div class="grid grid-cols-2 gap-1 pt-1"><button type="button" onclick="window.setProdUnit('${p.id}','pounds')" class="py-1 rounded-lg text-[10px] font-bold border ${activeUt==='pounds'?'btn-main border-transparent':'bg-stone-50'}">Pounds (lb)</button><button type="button" onclick="window.setProdUnit('${p.id}','kg')" class="py-1 rounded-lg text-[10px] font-bold border ${activeUt==='kg'?'btn-main border-transparent':'bg-stone-50'}">KG (kg)</button></div>`;
+        }
+        if(activeUt==="kg"){
+          const maxK=Number(p.maxKg)||5, kgs=KG_STEPS.filter(k=>k<=maxK);
+          firstPrice=getProdPrice(p,"kg",cr,1); rateSub=`Rs. ${p.baseKgPrice||p.basePrice} / 1 kg`;
+          selectorHtml+=`<select id="wt-${p.id}" onchange="window.updateCardPrice('${p.id}')" class="w-full mt-1 px-2 py-1 rounded-xl border text-[11px] bg-stone-50">${kgs.map(k=>`<option value="${k}" ${k===1?'selected':''}>${k} kg — Rs. ${getProdPrice(p,"kg",cr,k)}</option>`).join("")}</select>`;
+        } else if(activeUt==="piece"){
+          const pcs=[1,2,4,6,12,18,24]; firstPrice=getProdPrice(p,"piece",cr,1); rateSub=`Rs. ${p.basePrice} / 1 piece`;
+          selectorHtml+=`<select id="wt-${p.id}" onchange="window.updateCardPrice('${p.id}')" class="w-full mt-1 px-2 py-1 rounded-xl border text-[11px] bg-stone-50">${pcs.map(q=>`<option value="${q}">${q} Piece${q>1?'s':''} — Rs. ${getProdPrice(p,"piece",cr,q)}</option>`).join("")}</select>`;
+        } else if(activeUt==="pounds"){
+          const r=getPoundRange(p); firstPrice=getProdPrice(p,"pounds",cr,r.min);
+          let opts=""; for(let lb=r.min;lb<=r.max;lb++)opts+=`<option value="${lb}">${lb} Pound${lb>1?'s':''} — Rs. ${getProdPrice(p,"pounds",cr,lb)}</option>`;
+          selectorHtml+=(p.hasCreamTiers?`<div class="grid grid-cols-2 gap-1 pt-1"><button type="button" onclick="window.setCream('${p.id}','Normal')" class="py-1 rounded-lg text-[10px] font-bold border ${cr==='Normal'?'btn-main border-transparent':'bg-stone-50'}">Normal Cream</button><button type="button" onclick="window.setCream('${p.id}','High')" class="py-1 rounded-lg text-[10px] font-bold border ${cr==='High'?'btn-main border-transparent':'bg-stone-50'}">High Quality</button></div>`:"")+`<select id="wt-${p.id}" onchange="window.updateCardPrice('${p.id}')" class="w-full mt-1 px-2 py-1 rounded-xl border text-[11px] bg-stone-50">${opts}</select>`;
+        }
+        return `<div class="luxe-card rounded-3xl overflow-hidden flex flex-col justify-between relative">
+          ${hi?`<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-900 shadow-sm">⭐ Popular</span>`:""}
+          <div>
+            <img src="${p.image}" class="w-full ${compact?'h-28 sm:h-40':'h-44 sm:h-52'} object-cover"/>
+            <div class="${compact?'p-2':'p-3.5'} space-y-1">
+              <span class="text-[9px] uppercase font-bold opacity-60">${p.category} ${rateSub?'• '+rateSub:''}</span>
+              <h3 class="serif-ed font-bold ${compact?'text-sm':'text-lg'} leading-tight">${p.name}</h3>
+              <p class="text-[11px] opacity-70 line-clamp-2">${p.details||""}</p>
+              ${selectorHtml}
+            </div>
+          </div>
+          <div class="${compact?'p-2 pt-0':'p-3.5 pt-0'} space-y-2">
+            <div class="font-bold ${compact?'text-xs':'text-sm'}" style="color:var(--primary)" id="price-${p.id}">Rs. ${firstPrice}</div>
+            <button onclick="window.addToCart('${p.id}')" class="btn-main w-full py-2 rounded-xl font-semibold text-xs">Order Now</button>
+          </div>
+        </div>`;
       }).join("");
     }
 
     window.setCategory=c=>{selectedCategory=c;renderProducts()};
+    window.setProdUnit=(id,u)=>{selectedUnit[id]=u;renderProducts()};
     window.setCream=(id,t)=>{selectedCream[id]=t;renderProducts()};
-    window.updateCardPrice=id=>{const p=products.find(x=>x.id===id),cr=selectedCream[id]||"Normal",lb=Number(document.getElementById(`lb-${id}`)?.value||0);document.getElementById(`price-${id}`).textContent=`Rs. ${getItemPrice(p,cr,lb)}`};
-    window.addToCart=id=>{const p=products.find(x=>x.id===id),r=getPoundRange(p),cr=p.hasCreamTiers?(selectedCream[id]||"Normal"):"Standard",lb=r.max>0?Number(document.getElementById(`lb-${id}`).value):0,price=getItemPrice(p,selectedCream[id]||"Normal",lb),lbl=(p.hasCreamTiers?`${cr} Cream`:"")+(lb>0?(p.hasCreamTiers?`, ${lb} lb`:`${lb} lb`):(p.hasCreamTiers?"":"Standard"));cart.push({id:p.id,name:p.name,pound:lbl,price});updateCartUI();openCart()};
+    window.updateCardPrice=id=>{const p=products.find(x=>x.id===id),ut=getActiveUnit(p),cr=selectedCream[id]||"Normal",q=Number(document.getElementById(`wt-${id}`)?.value||1);document.getElementById(`price-${id}`).textContent=`Rs. ${getProdPrice(p,ut,cr,q)}`};
+    window.addToCart=id=>{
+      const p=products.find(x=>x.id===id),ut=getActiveUnit(p),cr=p.hasCreamTiers?(selectedCream[id]||"Normal"):"Standard";
+      const q=Number(document.getElementById(`wt-${id}`)?.value||1), price=getProdPrice(p,ut,selectedCream[id]||"Normal",q);
+      let lbl="Standard";
+      if(ut==="kg") lbl=`${q} kg`;
+      else if(ut==="piece") lbl=`${q} Piece${q>1?'s':''}`;
+      else if(ut==="pounds") lbl=(p.hasCreamTiers?`${cr} Cream, `:"")+`${q} lb`;
+      cart.push({id:p.id,name:p.name,pound:lbl,price}); updateCartUI(); openCart();
+    };
     function updateCartUI(){document.getElementById("cartCount").textContent=cart.length;document.getElementById("cartTotalEl").textContent=`Rs. ${cart.reduce((s,i)=>s+Number(i.price),0)}`;document.getElementById("cartItemsEl").innerHTML=cart.length===0?`<p class="text-gray-400 text-center">Bag is empty</p>`:cart.map((i,idx)=>`<div class="flex justify-between bg-stone-50 p-2 rounded-lg"><span><b>${i.name}</b> <small>(${i.pound})</small></span><span>Rs.${i.price} <button onclick="window.removeCart(${idx})" class="text-red-500 ml-1">✕</button></span></div>`).join("")}
     window.removeCart=i=>{cart.splice(i,1);updateCartUI()};
     window.openCart=()=>{document.getElementById("orderForm").classList.remove("hidden");document.getElementById("orderSuccessBox").classList.add("hidden");document.getElementById("checkoutModal").classList.remove("hidden");updateCartUI()};
@@ -300,7 +353,7 @@
     window.toggleCustomBox=s=>document.getElementById("customNote").classList.toggle("hidden",!s);
     window.copyPayNumber=()=>{navigator.clipboard.writeText(settings.paymentNumber);alert("Copied: "+settings.paymentNumber)};
     window.copyStoreLink=()=>{navigator.clipboard.writeText(PUBLIC_URL);alert("Store link copied!\n"+PUBLIC_URL)};
-    window.shareOnWhatsApp=()=>window.open(`https://wa.me/?text=${encodeURIComponent("Order fresh homemade cakes from Sweet Blossom by Hadee! "+PUBLIC_URL)}`,"_blank");
+    window.shareOnWhatsApp=()=>window.open(`https://wa.me/?text=${encodeURIComponent("Order fresh brownies, cookies & cakes from Sweet Blossom by Hadee! "+PUBLIC_URL)}`,"_blank");
     window.shareWebsite=()=>navigator.share?navigator.share({title:settings.storeName,text:"Check out Sweet Blossom by Hadee!",url:PUBLIC_URL}):window.copyStoreLink();
 
     document.getElementById("orderForm").addEventListener("submit",async e=>{
@@ -321,10 +374,10 @@
     document.getElementById("reviewForm").addEventListener("submit",async e=>{e.preventDefault();await addDoc(collection(db,"reviews"),{name:revName.value,rating:Number(revRating.value),text:revText.value,createdAt:new Date().toISOString()});e.target.reset();alert("Review submitted!")});
 
     function setupAmbient(){const bg=document.getElementById("ambient-bg");bg.innerHTML="";if(!settings.showButterflies)return;for(let i=0;i<8;i++){const p=document.createElement("div");p.className="petal-soft";p.style.left=Math.random()*100+"vw";p.style.animationDuration=(10+Math.random()*7)+"s";p.style.animationDelay=(Math.random()*6)+"s";p.innerHTML=`<svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 2C17 6 20 12 12 22C4 12 7 6 12 2Z" fill="${settings.secondaryColor}"/></svg>`;bg.appendChild(p)}}
-    setInterval(()=>{if(!settings.showBalloons)return;const layer=document.getElementById("pop-layer");if(layer.children.length>3)return;const el=document.createElement("div");el.className="floater-min";el.style.left=(12+Math.random()*75)+"vw";el.style.animationDuration=(11+Math.random()*4)+"s";el.innerHTML=`<svg width="34" height="46" viewBox="0 0 40 56"><ellipse cx="20" cy="21" rx="15" ry="19" fill="${settings.secondaryColor}" opacity=".75"/><ellipse cx="14" cy="14" rx="3.5" ry="6" fill="#fff" opacity=".45"/><path d="M20 40 Q18 48 22 55" stroke="${settings.primaryColor}" stroke-width="1.3" fill="none"/></svg>`;el.onclick=ev=>{const m=document.createElement("div");m.className="pop-pill";m.textContent="ORDER NOW";m.style.left=Math.min(innerWidth-120,ev.clientX-40)+"px";m.style.top=ev.clientY+"px";m.onclick=()=>document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});document.body.appendChild(m);el.remove();setTimeout(()=>m.remove(),1900)};layer.appendChild(el);setTimeout(()=>el.remove(),15000)},3600);
+    setInterval(()=>{if(!settings.showBalloons)return;const layer=document.getElementById("pop-layer");if(layer.children.length>5)return;const el=document.createElement("div");el.className="floater-min";el.style.left=(10+Math.random()*78)+"vw";el.style.animationDuration=(10+Math.random()*4)+"s";el.innerHTML=Math.random()>.45?`<svg width="44" height="44" viewBox="0 0 48 48"><ellipse cx="24" cy="40" rx="18" ry="5" fill="#e8d5c4"/><rect x="10" y="21" width="28" height="17" rx="4" fill="#f3d5b5"/><path d="M10 24 Q17 30 24 24 T38 24 L38 21 L10 21 Z" fill="#fff"/><circle cx="24" cy="17" r="4" fill="${settings.primaryColor}"/></svg>`:`<svg width="34" height="46" viewBox="0 0 40 56"><ellipse cx="20" cy="21" rx="15" ry="19" fill="${settings.secondaryColor}" opacity=".82"/><ellipse cx="14" cy="14" rx="3.5" ry="6" fill="#fff" opacity=".45"/><path d="M20 40 Q18 48 22 55" stroke="${settings.primaryColor}" stroke-width="1.3" fill="none"/></svg>`;el.onclick=ev=>{const m=document.createElement("div");m.className="pop-pill";m.textContent="ORDER NOW";m.style.left=Math.min(innerWidth-120,ev.clientX-40)+"px";m.style.top=ev.clientY+"px";m.onclick=()=>document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});document.body.appendChild(m);el.remove();setTimeout(()=>m.remove(),1900)};layer.appendChild(el);setTimeout(()=>el.remove(),14000)},2600);
 
     applySettings(DEFAULT_SETTINGS);
-    renderReviews([{name:"Ayesha K.",rating:5,text:"Delicious cream cake! Fresh, soft & elegant design."}]);
+    renderReviews([{name:"Ayesha K.",rating:5,text:"Delicious brownies & cookies! Fresh & soft."}]);
     onSnapshot(doc(db,"settings","main"),s=>{if(s.exists())applySettings(s.data())});
     onSnapshot(collection(db,"products"),s=>{if(!s.empty){products=s.docs.map(d=>({id:d.id,...d.data()}));renderProducts()}});
     onSnapshot(query(collection(db,"reviews"),orderBy("createdAt","desc")),s=>{if(!s.empty)renderReviews(s.docs.map(d=>d.data()))});
